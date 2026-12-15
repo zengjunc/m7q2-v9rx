@@ -1,8 +1,0 @@
-# 原作者优化器配置：学习率、权重衰减和 AdamW 参数。
-_target_: torch.optim.AdamW
-_partial_: true
-
-lr: 1e-4
-weight_decay: 1e-3
-betas: [0.9, 0.999]
-eps: 1e-8

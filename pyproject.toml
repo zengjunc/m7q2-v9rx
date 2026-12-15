@@ -1,56 +1,11 @@
-# 原作者项目与依赖声明：保留项目名称、署名及许可证信息。
-[project]
-name = "BEV-Patch-PF"
-version = "0.1.0"
-description = "Particle Filtering with BEV-Aerial Feature Matching for Offline Geo-Localization"
-readme = "README.md"
-requires-python = ">=3.12"
-license = {text = "MIT"}
-authors = [
-    {name = "Dongmyeong Lee", email = "domlee@utexas.edu"}
-]
-dependencies = [
-    "numpy==1.26.4", # matched with manifpy
-    "torch",
-    "torchvision",
-    "transformers",
-    "timm",
-    "opencv-python",
-    "pyproj",
-    "rasterio",
-    "hydra-core",
-    "huggingface_hub",
-    "matplotlib",
-    "scipy",
-    "pandas",
-    "tqdm",
-    "pyyaml",
-    "rerun-sdk",
-    "wandb",
-    "onnxruntime-gpu",
-    "onnx",
-]
-
 [build-system]
-requires = ["setuptools>=42", "wheel"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
-
+[project]
+name = "geofusion-pf"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "TartanDrive2 局部几何对应与粒子滤波研究"
+dependencies = ["numpy>=1.26", "scipy", "torch", "torchvision", "opencv-python", "rasterio", "pyproj", "pyyaml", "matplotlib", "timm", "hydra-core", "einops==0.8.2"]
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[project.optional-dependencies]
-dev = [
-    "ruff>=0.11",
-]
-
-[tool.ruff]
-line-length = 120
-target-version = "py312"
-
-[tool.ruff.lint]
-select = ["E", "F", "I"]
-ignore = ["D203", "D213"]
-
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"

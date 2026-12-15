@@ -1,0 +1,51 @@
+dataset:
+  name: TartanDrive2
+  root: /data/panzhaorui/TartanDrive2
+  aerial_map: /data/panzhaorui/TartanDrive2/gascola_official_google_EPSG32617_0p3m_082725.tiff
+  map_crs: EPSG:32617
+  gt_crs_status: native_map_coordinates_per_official_pipeline_datum_not_independently_certified
+  resolution_m_per_px: 0.3
+  depth_dir: depth
+  depth_scale_to_m: 0.001
+  motion_file: pycuvslam.csv
+  motion_frame: camera
+  data_version: author_published_vo_foundation235111_bagclock_v1
+  vo_source: author_published
+calibration:
+  source: external/tartan_drive_2.0/calibration/multisense_intrinsics.txt
+  intrinsics:
+  - - 477.6049499511719
+    - 0.0
+    - 499.5
+  - - 0.0
+    - 477.6049499511719
+    - 252.0
+  - - 0.0
+    - 0.0
+    - 1.0
+  image_hw:
+  - 544
+  - 1024
+  cam_to_robot:
+  - - 0.00328796
+    - -0.22472805
+    - 0.97441597
+    - 0.0
+  - - -0.99971659
+    - -0.02371374
+    - -0.00209573
+    - 0.0
+  - - 0.02357802
+    - -0.97413293
+    - -0.22474233
+    - 1.8
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  extrinsic_source: external/bev-patch-pf/src/dataset/tartandrive.py
+  extrinsic_status: official_bev_reference_frame_preserved_vehicle_origin_requires_further_validation
+checkpoints:
+  bev: /data/panzhaorui/Models/BEV-Patch-PF/BEV-Patch-Net_e4_3.85.pth
+  loc2: /home/panzhaorui/workspace/reproduce/test/checkpoints/loc2_official/checkpoints/kitti/ori_noise180/model.pt
+  dino: /home/panzhaorui/workspace/reproduce/test/checkpoints/dinov2_vitl14_pretrain.pth

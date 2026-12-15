@@ -1,0 +1,6 @@
+{
+  "status": "accepted_acceleration_repeat_verified",
+  "protocol": "/home/panzhaorui/workspace/reproduce/test/outputs/final/segmented_pool_v1/protocol.json",
+  "evaluation": "/home/panzhaorui/workspace/reproduce/test/outputs/segmented_pool_v1",
+  "reason": "all_predeclared_gates_passed"
+}

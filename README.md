@@ -1,75 +1,110 @@
-# 越野环境地空定位
+# TartanDrive2 跨视角定位
 
-利用车辆前视图像、双目深度和相对运动，在遥感地图中估计位置与航向。项目以 BEV-Patch-PF 为基础，提供数据处理和多方法运行框架，重点实现观测可靠性与轨迹连续性方面的改进。本仓库侧重方法设计、代码实现与开发验证。
+在 TartanDrive2 上运行 **BEV-Patch-BF、BEVLoc 和 Loc²**，支持无效深度屏蔽、双目软聚合、短窗口修正，以及 BF 推理加速。
 
-## 主要工作
+## 安装
 
-- **统一实验流程**：打通 TartanDrive 2.0 下载、同步、StereoSGBM 深度生成、里程计、训练和评估，接入 BEV-Patch-PF、BEVLoc、cuVSLAM 与预计算 Super Odometry。
-- **双目一致性软聚合**：屏蔽无效深度，降低左右目矛盾观测在 BEV 特征聚合中的贡献，直接使用公开权重。
-- **短窗口位置修正**：检测运动跳变与粒子均值支持不足，在短窗口内联合约束 PF 位置和里程计位移，减少局部异常运动。默认等待后续 5 帧，约 0.5 秒。
+运行环境：Linux、NVIDIA GPU、Python 3.12、PyTorch。依赖安装见 [环境配置](docs/environment.md)。在仓库根目录获取上游源码并安装本项目：
+
+```bash
+python scripts/bootstrap_external.py --fetch
+python -m pip install --no-deps --no-build-isolation -e .
+```
+
+## 准备数据和权重
+
+按 [数据准备指南](docs/data_and_weights.md) 获取 TartanDrive2，完成图像提取与同步、标定、作者 VO、深度和遥感图准备。程序读取以下结构：
 
 ```text
-前视图像 + 深度 + 遥感地图 → BEV—航拍匹配 → 粒子观测更新
-cuVSLAM 相对运动 → 粒子运动预测
-运动预测 + 观测更新 → 位置与航向 → 可选短窗口位置修正
+TartanDrive2/
+├── gascola_official_google_EPSG32617_0p3m_082725.tiff
+└── <场景>/
+    ├── color/、left/、right/、depth/
+    ├── timestamps.txt
+    ├── odom.csv
+    └── pycuvslam.csv
+```
+
+BF 使用公开的官方权重；BEVLoc、Loc² 的项目训练权重目前需另行获取。下载方式、文件位置和校验值见指南中的[权重准备](docs/data_and_weights.md#5-权重准备)。
+
+```bash
+export DATASET_ROOT=/absolute/path/to/TartanDrive2
+export SCENE=2023-11-14-14-52-22_gupta
+python scripts/check_release_assets.py --dataset-root "$DATASET_ROOT" --profile bf --hash
 ```
 
 ## 快速运行
 
-先按 [环境安装](docs/UNIFIED_ENV.md) 创建统一环境，并按 [全流程手册](docs/END_TO_END.md) 准备数据、地图和权重。命令均在仓库根目录运行，路径集中在 `config/local/project.example.yaml`；本机配置可保存为 `config/local/project.yaml`。
+先运行 BF 的前 24 帧，检查环境和输入：
 
 ```bash
-conda activate ./.env-unified
-
-# 下载原作者地图并生成 BEVLoc 所需 VRT。
-export LD_LIBRARY_PATH="$PWD/.env-unified/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-python scripts/local/prepare_map.py --download
-
-# 检查已处理轨迹的同步、图像、深度和里程计。
-python scripts/local/run.py check-data
-
-# 四种方法；通过 --scene 指定轨迹，--output 指定结果目录。
-python scripts/local/run.py pf
-python scripts/local/run.py bevloc
-python scripts/local/run.py cuvslam
-python scripts/local/run.py superodom
-
-# 观测改进：仅屏蔽无效深度，或开启包含屏蔽的双目软聚合。
-python scripts/local/run.py pf --mask-invalid-depth --output output/pf_masked
-python scripts/local/run.py pf --stereo-pooling --output output/pf_stereo
-
-# 使用原训练流程训练 BEV-Patch 网络。
-python scripts/local/run.py train epochs=5 batch_size=4
+python scripts/evaluate_release.py --model bf --dataset-root "$DATASET_ROOT" \
+  --sequence "$SCENE" --max-frames 24 --gpu 0 --output outputs/bf_demo
 ```
 
-cuVSLAM 完整运行生成 PF 所需的 `pycuvslam.csv`；Super Odometry 使用数据集提供的预计算轨迹。BEVLoc 保留其参考辅助设置，具体输入和评估约定见全流程手册。
-
-短窗口修正独立运行，先记录原 PF，再复用记录进行 CPU 修正与评价：
+完整 22 场景测评：
 
 ```bash
-export LD_LIBRARY_PATH="$PWD/.env-unified/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-
-python scripts/local/record_pf_candidates.py --seed 42 --output output/pf_record
-python scripts/local/window_refine.py \
-  --record output/pf_record/candidates.npz --output output/pf_window
+python scripts/evaluate_release.py --model bf --dataset-root "$DATASET_ROOT" \
+  --map-id 03 --full22 --gpu 0 --output outputs/bf22
+python scripts/evaluate_release.py --model bevloc --dataset-root "$DATASET_ROOT" \
+  --full22 --gpu 0 --output outputs/bevloc22
+python scripts/evaluate_release.py --model loc2 --dataset-root "$DATASET_ROOT" \
+  --full22 --gpu 0 --output outputs/loc2_22
 ```
 
-它只修正输出位置，保留原 PF 状态与航向。实现与参数见 [短窗口方法说明](docs/WINDOW_REFINE.md)。
+BF 默认使用逐场景独立初始化；BEVLoc 使用 GT 派生的 GPS／航向参考，Loc² 使用 GT 派生的粗位置参考。各自的输入、初始化和指标定义见 [测评协议](docs/evaluation_protocols.md)。BF 使用 0.6 米地图时，将 `--map-id` 改为 `06`。
 
-## 项目结构
+## 插件
 
-```text
-src/                 网络、数据集与粒子滤波
-config/              模型、数据划分和运行配置
-preprocessing/       数据预处理
-scripts/local/       数据工具、方法适配、改进实验与评估
-third_party/         第三方组件、标定和下载清单
-requirements/        统一环境依赖
-docs/                安装、全流程与方法说明
-data/ weights/       本地数据、地图和模型权重
-output/              本地运行输出
+屏蔽和双目软聚合是两个独立插件，三个模型均可分别开启：
+
+| 组合 | 命令行开关 |
+|---|---|
+| 原版 | 不加插件开关 |
+| 仅屏蔽 | `--mask-invalid-depth` |
+| 仅双目 | `--stereo-pooling` |
+| 屏蔽＋双目 | `--mask-invalid-depth --stereo-pooling` |
+
+双目冲突权重默认 0.25，可用 `--stereo-conflict-weight` 调整。独立开关控制新增插件，模型自身的深度有效性规则保留。Python 中的安装与卸载方法见 [插件接口](docs/depth_plugins.md)。
+
+运行双目版 BF，再对保存的轨迹应用短窗口修正：
+
+```bash
+python scripts/evaluate_release.py --model bf --dataset-root "$DATASET_ROOT" \
+  --mask-invalid-depth --stereo-pooling --full22 --gpu 0 --output outputs/bf_stereo
+python scripts/refine_bf_batch.py --bf-output outputs/bf_stereo \
+  --dataset-root "$DATASET_ROOT" --output outputs/bf_window
 ```
 
-数据、权重、环境和完整运行输出不进入 Git。更多实现细节见 [代码阅读指南](docs/CODE_GUIDE.md)。
+短窗口使用独立 VO 和未来 5 帧修正位置。其他模型的轨迹处理方式见 [短窗口模块](docs/window_refine.md)。
 
-保留原项目及第三方组件的署名与许可证。
+## BF 加速版
+
+加速版通过固定顺序的 FP32 分组求和优化 BEV 聚合，复用原 BF 权重。独占 GPU 短段测试的在线耗时为 **140.9 → 101.7 ms/帧，约 1.386 倍加速**，不含离线深度与 VO 生成。
+
+```bash
+python scripts/evaluate_release.py --model bf --protocol legacy-continuous --accelerated \
+  --dataset-root "$DATASET_ROOT" --full22 --gpu 0 --output outputs/bf_fast
+```
+
+该入口使用 0.3 米地图和连续场景协议，支持输出后的短窗口处理。聚合实现与性能测试见 [加速方案](experiments/segmented_pool_v1/README.md)。
+
+## 测评结果
+
+BF 独立场景协议，完整 22 场景的平均位置 RMSE，单位为米：
+
+| 地图 | 原版 | 仅屏蔽 | 屏蔽＋双目 | 再加短窗口 |
+|---|---:|---:|---:|---:|
+| 0.3 m/px | 3.001 | 3.173 | 3.163 | 3.162 |
+| 0.6 m/px | 4.452 | 4.687 | 23.441 | 23.440 |
+
+[逐场景结果](reproduction/independent_bf_v1/scene_metrics.csv) · [三模型历史结果](reproduction/release_v2/overall_metrics.csv) · [协议与验证记录](docs/evaluation_protocols.md)
+
+## 更多文档
+
+- [数据与权重准备](docs/data_and_weights.md)
+- [环境配置](docs/environment.md)
+- [测评协议与完整批处理命令](docs/evaluation_protocols.md)
+- [训练来源](docs/training.md)
+- [第三方代码与许可证](THIRD_PARTY.md)
