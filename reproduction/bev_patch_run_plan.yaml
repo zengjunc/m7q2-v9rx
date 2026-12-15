@@ -1,0 +1,32 @@
+paper: https://arxiv.org/html/2512.15111v2
+official_repository_sha: cf142ddacdc15d203da9656184803720a30cb137
+official_run_config: external/bev-patch-pf/config/run_pf.yaml
+official_sequence_config: external/bev-patch-pf/config/sequence/tartandrive.yaml
+manifest: /home/panzhaorui/workspace/reproduce/test/outputs/paper_v2_rerun_inputs/dataset_manifest.json
+map: /data/panzhaorui/TartanDrive2/gascola_official_google_EPSG32617_0p3m_082725.tiff
+checkpoint: /data/panzhaorui/Models/BEV-Patch-PF/BEV-Patch-Net_e4_3.85.pth
+checkpoint_sha256: 3f68cfbff682fba0f5666d218286edf321f5bf0bb2ed77114c5b5bc5487ceb05
+map_sha256: 12620a9f92aaba1e19b899972a9c283ff28afb4ddf21d333dfe065f9b9ba0381
+profiles:
+  paper_text:
+    init_noise_sigma:
+    - 3.0
+    - 3.0
+    - 0.17453292519943295
+    action_gain:
+    - 0.1
+    - 0.1
+    - 0.1
+    drift_gain:
+    - 0.0
+    - 0.0
+    - 0.0
+    basis: paper literal 10 percent motion standard deviation without undocumented
+      CV boost
+  author_defaults:
+    basis: use unmodified official run_pf.yaml values, including action_gain1 and
+      drift_gain1
+seed_scope: seed42 once before model construction; all22 in official sequence order;
+  one PF reused and official reset called per scene
+pose_logging: after official resample
+gt_boundary: sensors-only loader, GT held separately for initial pose and final scoring

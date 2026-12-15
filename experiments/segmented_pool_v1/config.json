@@ -1,0 +1,88 @@
+{
+  "experiment_id": "segmented_pool_v1",
+  "scope": "training_validation_pilot_not_test_benchmark",
+  "dataset_root": "/data/panzhaorui/TartanDrive2",
+  "data_version": "author_published_vo_foundation235111_bagclock_v1",
+  "manifest": "/home/panzhaorui/workspace/reproduce/test/outputs/dataset_author_refresh_v1/dataset_manifest.json",
+  "manifest_sha256": "64119195d3bcc5939f8d7e5b3a3178be8ce702f469a2ddc9ae268d49a9ac1474",
+  "map": "/data/panzhaorui/TartanDrive2/gascola_official_google_EPSG32617_0p3m_082725.tiff",
+  "map_sha256": "12620a9f92aaba1e19b899972a9c283ff28afb4ddf21d333dfe065f9b9ba0381",
+  "base_checkpoint": "/home/panzhaorui/workspace/reproduce/test/assets/bev_patch_pf/BEV-Patch-Net_e4_3.85.pth",
+  "base_checkpoint_sha256": "3f68cfbff682fba0f5666d218286edf321f5bf0bb2ed77114c5b5bc5487ceb05",
+  "splits": "/home/panzhaorui/workspace/reproduce/test/configs/splits/tartandrive2.yaml",
+  "splits_sha256": "b964adcd93494d625a30b25f7635d7053bef8c5626be1cf691adc31717fa9a66",
+  "official_repository_sha": "cf142ddacdc15d203da9656184803720a30cb137",
+  "seed": 42,
+  "temperature": 0.05,
+  "prior_kl_weight": 0.01,
+  "mapper": {
+    "offsets": [
+      -0.08,
+      0.0,
+      0.08
+    ],
+    "hidden": 16,
+    "prior": [
+      0.05,
+      0.9,
+      0.05
+    ]
+  },
+  "validation_roles": {
+    "tune_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "calibration_indices": [
+      6,
+      7,
+      8
+    ]
+  },
+  "pilot": {
+    "train_frames_per_scene": 8,
+    "tune_frames_per_scene": 6,
+    "epochs": 5,
+    "causal_frames_per_scene": 256
+  },
+  "limits": {
+    "only_probability_head_trainable": false,
+    "external_depth_required": true,
+    "vo_source": "author_published_pycuvslam",
+    "learned_velocity": false,
+    "temporal_end_to_end": false,
+    "test_used_for_training_or_selection": false,
+    "calibration_claim": "empirical_only_temporally_correlated_small_sample",
+    "speed_claim": "shared_GPU_diagnostic_excludes_offline_depth_and_VO",
+    "trainable": "none; pretrained weights remain unchanged"
+  },
+  "observation_policy": {
+    "distance_m": 0.5,
+    "yaw_deg": 2.0,
+    "max_gap_frames": 3,
+    "sigma_m": 4.0,
+    "ess_fraction": 0.6
+  },
+  "acceptance": {
+    "min_exclusive_online_speedup": 1.2,
+    "max_mean_ate_ratio": 1.02,
+    "max_mean_p95_ratio": 1.05,
+    "max_per_scene_regression": "max(0.5m,20%)",
+    "all_seeds_required": true,
+    "seeds": [
+      42,
+      43,
+      44,
+      45
+    ],
+    "max_score_absolute_difference": 0.001,
+    "max_uncertainty_absolute_difference": 0.001,
+    "repeat_bit_exact_required": true,
+    "baseline_bit_exact_not_claimed": true
+  },
+  "execution": "stable_sort_fixed_tree_FP32_grouped_sum_no_atomics"
+}

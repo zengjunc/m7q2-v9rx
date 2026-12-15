@@ -1,0 +1,7 @@
+﻿experiment,scenes,frames_per_run,map03_scene_mean_rmse_m,map06_scene_mean_rmse_m,map03_full_repeat_exact,map06_full_repeat_exact,map06_source
+bev_patch_bf_none,22,136237,2.8227377889334813,50.54469939408836,True,True,outputs/map06_six_v1/run_0001/runs/bev_patch_bf_none/run_1/evaluation_summary.json
+bev_patch_bf_stereo,22,136237,3.0754977010230578,4.436176422040798,True,True,outputs/map06_six_v1/run_0001/runs/bev_patch_bf_stereo/run_1/evaluation_summary.json
+bevloc_none,22,136237,26.36481775662281,37.592747929991305,True,False,outputs/map06_six_v1/run_0001/runs/bevloc_none/run_1/evaluation_summary.json
+bevloc_stereo,22,136237,26.364617535329625,37.59273484237602,True,False,outputs/map06_six_v1/run_0001/runs/bevloc_stereo/run_1/evaluation_summary.json
+loc2_none,22,136237,15.860948181381254,25.429251214857292,True,True,outputs/map06_six_v1/run_0001/runs/loc2_none/run_1/summary.json
+loc2_stereo,22,136237,15.785033480942873,25.16742036038585,True,True,outputs/map06_loc2_recovery_v1/run_0001/report.json

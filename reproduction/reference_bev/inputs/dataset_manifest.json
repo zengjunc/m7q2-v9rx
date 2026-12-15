@@ -1,0 +1,187 @@
+{
+  "root": "/home/panzhaorui/workspace/reproduce/test/outputs/paper_v2_rerun_inputs/dataset",
+  "dataset": "TartanDrive2",
+  "sequences": [
+    {
+      "sequence_id": "2023-11-14-14-52-22_gupta",
+      "frames": 3352,
+      "published_vo_sha256": "906c15106b304e6234ccf79c581e03dde99cdc563e73396324919b11b2475a11",
+      "depth_ordered_sha256": "cbf847d7137124715a42c1b8e756740ea5c97ce3e949d9a1379cc9f09b058adb",
+      "timestamps_sha256": "f9404c04e0cd3b95c1a4b95bcd8b65204d3c366b82955a74e14ba03c01389e88",
+      "gt_sha256": "a80346ee50f79aa4c96d1c96fa96c39d8517a6089b5ac79db9d83b6f0e10788a"
+    },
+    {
+      "sequence_id": "figure_8_2023-09-14-12-48-02",
+      "frames": 4938,
+      "published_vo_sha256": "35ece5fa7aa950257dbe7dc115656be768b60ef21d6a8c2827dc7845fedba3ea",
+      "depth_ordered_sha256": "afdd0b75162b150320aab6ea3d763af24f0338df695a76e91409b57384a7b6b7",
+      "timestamps_sha256": "f5869804fee28a30d8ab7a79e64701cacbfca8dd8f0dd3fa70d097a7ee2d4fa2",
+      "gt_sha256": "a96b2feebc04af45049408cf77e0e17b6ca3b979ff3becbca240cace270cb79f"
+    },
+    {
+      "sequence_id": "figure_8_morning_slow_2023-09-12-11-06-32",
+      "frames": 16985,
+      "published_vo_sha256": "f8dcf66fa0a3ca9a3e8bb349c8286f30fde58bf7a753cc1181a696a719d0bbfb",
+      "depth_ordered_sha256": "f8471fb2529d76ed633f7259ee1ba171f161205aef7e697f05de116977c30e6b",
+      "timestamps_sha256": "6b89f4dbb5da83cdf498df2c73bd798adadb420a92731aacb4f257deeeb48a88",
+      "gt_sha256": "496432e217257f05000b5d15ec0d82771558fbfb29d5a500ede665a25306f865"
+    },
+    {
+      "sequence_id": "gupta_2023-09-14-11-12-19",
+      "frames": 9189,
+      "published_vo_sha256": "507a0bdb75e7bf7348f29a6109502bf6294c49375c9949d7f4cf746da4f2555a",
+      "depth_ordered_sha256": "46082c813370559d391958d7a900519e6f04732eb41e3756fa0aed867dff4a91",
+      "timestamps_sha256": "6c5cf5ccb624bb7b60776d6df38edb5765f940881782c394e320c2bcdc09fdea",
+      "gt_sha256": "d8229dc169c6c83e6805180aeddf01ed86552f5b0ee2101968a1230dd7f8c629"
+    },
+    {
+      "sequence_id": "warehouse_gupta_skydio_2023-09-13-16-45-20",
+      "frames": 1577,
+      "published_vo_sha256": "69d1ae7865ebde315cba9363c4eb1bf98e7ac51a3d4652409e0ad14a74f3e17f",
+      "depth_ordered_sha256": "5fd06d8a8007853b4dfb89acbec3b0116ecb59a261a9a43b192611d171b7266f",
+      "timestamps_sha256": "f7c2b7ef5074e6db97efaa12381d13a50b7d726e51214441608bddb53ccf6488",
+      "gt_sha256": "c000a158f681355e62379510eea8437a75adec068d7fc2d34f541dde08b45930"
+    },
+    {
+      "sequence_id": "warehouse_to_fence_2023-09-12-10-19-17",
+      "frames": 843,
+      "published_vo_sha256": "d7226a3ee099fab0f36eb9aacdd6721e32ac541c5777e616826856da9d0fc7f1",
+      "depth_ordered_sha256": "53c94ad87baedaa19e7c973db4944eba71bf0d9b0e151b623dca9c2170117c7e",
+      "timestamps_sha256": "182003d5d3db5e13d2fe58a787d678ead17fb9c9d6613ff0dbb683da659a49bf",
+      "gt_sha256": "64295f174bc8b1a4ef464e4892660395e79529d05ba25793322abc99704b1dec"
+    },
+    {
+      "sequence_id": "2023-11-02-16-00-43_down_meadows",
+      "frames": 2285,
+      "published_vo_sha256": "5fc7c4765395d8638cf8841bf626ba2cd2f613c14ffb2bea497220c5cac00690",
+      "depth_ordered_sha256": "d9b6e47c6b435339fdfa9ace791c6617d490e90335cf566b463ba700dac0beaa",
+      "timestamps_sha256": "a0061552ecb92bae46965611d14af551ec4dee753f5e5724ee656aa6eb9d6cc4",
+      "gt_sha256": "81827d31ed640ebb6ee8d6ca94ff337686691f730872e54b2097337b696b31e3"
+    },
+    {
+      "sequence_id": "figure_8_to_turnpike_pt2_2023-09-12-12-28-48",
+      "frames": 2249,
+      "published_vo_sha256": "ab43cce2b04bd506f443af49b4d62b417a86893ce49320a501e995e89cde4d73",
+      "depth_ordered_sha256": "79b9255c5ad8683e6922ac3553c1d5330be70afbe4408f5c7ed6973727dbda91",
+      "timestamps_sha256": "c7597c5b5bae99316fea712100da48415b79fdc79cea91f258e482be89f8a827",
+      "gt_sha256": "b61435bede0a24743f546a90f69d14fd59cf54820beb0dae5ed984c8c510733f"
+    },
+    {
+      "sequence_id": "meadow_turnpike_2023-09-14-13-35-35",
+      "frames": 4260,
+      "published_vo_sha256": "dcb855d08ee984ec754a0abf6721d685dfdb5cc7a64bdbbfd6560e7a0c0c5203",
+      "depth_ordered_sha256": "f8a582f0f16e284ca98611eb2a30a4685c86da024ea625d0045e19a315803d03",
+      "timestamps_sha256": "d7becfe663e9880992ecb6e66ce02061b6ae342a173771e40f3fe40e2c22d0f2",
+      "gt_sha256": "3d55e5bc055f1f0e488b802cd4b98c480ca22c56f070cd368a3f0822f2d71413"
+    },
+    {
+      "sequence_id": "rough_rider_2023-09-14-12-57-00",
+      "frames": 7798,
+      "published_vo_sha256": "5e6c195f8534b127b19a7b0a030a5368b1e47afb53e340842fe449f76ea7770c",
+      "depth_ordered_sha256": "e3bb911433126ebc36284a0076dc79d488cce9d306b7e471c26642f232d8bfbb",
+      "timestamps_sha256": "5113a61b59488f8bb5351a24aa98d313e1d2f03d4f53ab8a30ed405c589d0991",
+      "gt_sha256": "645b58894b0a6511e9b1ed43b5be12827221c8ef93139cf0fa2549f9059d31ed"
+    },
+    {
+      "sequence_id": "sam_loop_2023-09-27-13-04-54",
+      "frames": 7083,
+      "published_vo_sha256": "6558347fc8a0b9ce878f483d69e643d1d4e94ae8c65a5f52e150241bf06f933a",
+      "depth_ordered_sha256": "d9665bb5d87c82ae4cb28ddcfef302bb21b2646f6285780b3b2dd119bd9549af",
+      "timestamps_sha256": "c4b345150f5602016299a86716473bbe2083292850c23063c21278641fe369ae",
+      "gt_sha256": "abfaf4843f44d072b989518245c28b22289772a16816f37a5a1327def279bd81"
+    },
+    {
+      "sequence_id": "turnpike_2023-09-12-12-39-19",
+      "frames": 1405,
+      "published_vo_sha256": "c77126ed7c68128d0b344ea40f42667c1e00bd3a17d61fe66f7ad7ee2a694c15",
+      "depth_ordered_sha256": "ed3c883fed75960e92403e53c1081fc43399b531070029c915fa8e77620428b3",
+      "timestamps_sha256": "7b81a360e1c684adaef3a84b4ac591eda5974265d57423e0d7fede2f395661dc",
+      "gt_sha256": "86f312423628faf921c55c786c35b0f50287b8ac117d7b5da511f8c015cd66f9"
+    },
+    {
+      "sequence_id": "turnpike_2023-09-12-12-53-32",
+      "frames": 6624,
+      "published_vo_sha256": "b9db87abd212d01829cd30d96c582bb5974b37070a446b9c7183fc82c6249431",
+      "depth_ordered_sha256": "c396ab0bb04f12688ea53581689b47286522b8737cfe8e3f4da7b3c4e6aa499f",
+      "timestamps_sha256": "82344e54d225cf07fb0e06e1bd1320187f118890507c1c1cbdba0fab5f26a6aa",
+      "gt_sha256": "7a5d8bc27a01af0190274de82e6da83b9cd46d793f3ec2c6225c6408377d00d5"
+    },
+    {
+      "sequence_id": "turnpike_2023-09-13-18-09-45",
+      "frames": 2298,
+      "published_vo_sha256": "41e33b3d5455a8880010a5d54465f04a0144020e3fb3b61294dd82048a6a36c6",
+      "depth_ordered_sha256": "af126c55ff64ae060f3e51ab80eb2e948a75cf06d59eb28e194a303db39ed3ca",
+      "timestamps_sha256": "7c3b3dcedaa0c4b176417609afb241b5e7db7529befb7a7af9fe5a56b0108cc4",
+      "gt_sha256": "eadd219b163f92f9caf305cd6b1cc34413998696e83f6dec5f78a7835f13e021"
+    },
+    {
+      "sequence_id": "turnpike_2023-09-13-18-37-40",
+      "frames": 2543,
+      "published_vo_sha256": "c0a8d420f068512f480e594ec0321009498a7afbc89adfeb1fd675020f8e5578",
+      "depth_ordered_sha256": "1d621aaae367509db279dd38eba003999d314222228c801fcf495e85f3ac8ab7",
+      "timestamps_sha256": "3bda5d8caa96fd7661f077d309bd113bb239fa3f0a6e56f011515bf138772cd5",
+      "gt_sha256": "a0d45fa6353d80cab1c702c56eb578c0c46d5fd710f82b0464c4ea43d1929edb"
+    },
+    {
+      "sequence_id": "turnpike_2023-09-14-13-20-40",
+      "frames": 7573,
+      "published_vo_sha256": "6a8a4cd55d879cbfa53ee992c170a32c45bbc6295efe32a04b04c4380a01af5f",
+      "depth_ordered_sha256": "b8a643b421534cd2ac46c3995838fd640ed6eb0ddb7f9fc29f90b487d60166f3",
+      "timestamps_sha256": "785379c21662e788e63bb5ec0bf57ffd54129682370609c306f07671b8a6bbbd",
+      "gt_sha256": "31e00055c55ef0e900718306e108e4f6606f0d60e4c6bbf9206bb73a2dc667e2"
+    },
+    {
+      "sequence_id": "turnpike_skydio_2023-09-13-18-00-11",
+      "frames": 3460,
+      "published_vo_sha256": "e74ace784f3218c3d292c63ab77b343a7f20a853f02f18868c6fc5043e0f6128",
+      "depth_ordered_sha256": "f1fa45b8d53fe0bf69ca5f09040a9494c3dd32751270f2feb4a69fdda4f20630",
+      "timestamps_sha256": "0384881bfd3cb399cb0ed04c53b3fcddeb181823dc8311654f77fe9950be6d51",
+      "gt_sha256": "cd72e4e28c551ba701e1fce00a6f26794ea28a8d744f439371efdf2a598a5879"
+    },
+    {
+      "sequence_id": "turnpike_flat_2023-09-12-13-11-44",
+      "frames": 7921,
+      "published_vo_sha256": "5130fcb689ba68ce24dd8bbd6b047d9b3c2edeceba74bbb3860700f0374d735b",
+      "depth_ordered_sha256": "dae5665a4b8207fc8897ffbf4bacaf50d70e068df294f47f839f2340e1557ce1",
+      "timestamps_sha256": "7226952779684c07a274a421a1f14053188e2bfb6f27f1cc772768aaa9901d23",
+      "gt_sha256": "a27f9deacbee94ad5359ca065b913fdec8144bf4abf109415c00a7eca496ec08"
+    },
+    {
+      "sequence_id": "turnpike_2023-09-13-18-42-57",
+      "frames": 5759,
+      "published_vo_sha256": "030d2b7781c9e176c1f1ad7dee8182ee47fd9410d619acfece918d18f487e9d7",
+      "depth_ordered_sha256": "cb27e00b301b96ac7b6d09f66fadacefae7ee13db31874d192ec924011b086ae",
+      "timestamps_sha256": "821198b7308813ab900c442dbe48fdb2b5ec0cfbb0aad922c51f82c60ef47113",
+      "gt_sha256": "77c2ddeb92c6c13f67dad473365560505df8e89210389dd50219c732a40de34f"
+    },
+    {
+      "sequence_id": "turnpike_flat_2023-09-12-13-42-26",
+      "frames": 19177,
+      "published_vo_sha256": "f599c25f3da838ba6d6de61cb42d12ad4e72de0074c4b1628da86d9b40473889",
+      "depth_ordered_sha256": "0b245d31069106daaaf9b1d87aaf3ce630f5e7bcee57f6cb2040d3f475329ac3",
+      "timestamps_sha256": "2cb05359c96be5e5f30d731c12065f201414b35e728594e2e4bfe125619c9eec",
+      "gt_sha256": "e34f16fae6b2ac3bf26e425722a6c5bedd321f140db69f83d03e3cf21a13fd95"
+    },
+    {
+      "sequence_id": "turnpike_2023-09-13-18-15-03",
+      "frames": 7317,
+      "published_vo_sha256": "f50114fb87756d70e6f4fab037251078e27c00fc384b5bbb4ee0b806568b602d",
+      "depth_ordered_sha256": "75f3a59c00b02745d31584cc77acb6c5d159081126595f1594cd2c0ede8e6305",
+      "timestamps_sha256": "3913c83e2c208ac3c7b73f5b10eabf5a37def71b04d990e94d626ef3213672ff",
+      "gt_sha256": "6a718f622650b696b50a8d9336fa8277e0f85a5e3d290beafc51cf4b8952351c"
+    },
+    {
+      "sequence_id": "2023-10-26-14-42-35_turnpike_afternoon_fall",
+      "frames": 11601,
+      "published_vo_sha256": "f07db87672919532dd623c5278d192e71f85c0bb681d8d8a2c32ae8522d845ea",
+      "depth_ordered_sha256": "a80e01c172674d5aa86789eb317f62601fa2e5f14b6f05b162b0b76ccc4f9b01",
+      "timestamps_sha256": "eba2d624a8c740fe460ca6ed47db1dcb6428057be1e9475e5337bdf9a8e750b8",
+      "gt_sha256": "42f87057c5071f72e63d98683a106cf0a6fb1d998716300e9049c1554cd89660"
+    }
+  ],
+  "vo_source": "author_published_unmodified",
+  "archive_sha256": "5696da0e7814d61ae0ddfcfbf6aadd1a6e2d3b238b84ed1111a4534af09ab0c2",
+  "archive_source": "https://web.corral.tacc.utexas.edu/texasrobotics/web_UT-SARA-GQ/supplementary/TartanDrive2/tartandrive2_pycuvslam.zip",
+  "rgb_depth_gt_source_manifest": "/home/panzhaorui/workspace/reproduce/test/outputs/author_regeneration_v1/dataset_manifest.json",
+  "created_utc": "2026-11-02T10:52:18.674460+00:00"
+}

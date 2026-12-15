@@ -1,0 +1,16 @@
+{
+  "statistic": "arithmetic mean of per-scene position RMSE; metres; lower is better",
+  "sources_sha256": {
+    "outputs/map06_six_v1/run_0001/runs/bev_patch_bf_none/run_1/evaluation_summary.json": "2bb5490b449fe9bf6056a6dcd363c4fc0aef679ffdf407573ddefedbd3d7ded6",
+    "outputs/map06_six_v1/run_0001/runs/bev_patch_bf_stereo/run_1/evaluation_summary.json": "96ab2d5f2270bcaa9e6f38a4c15ae9d4414c74f7bab49bcd8b1e12a716a9fd15",
+    "outputs/map06_six_v1/run_0001/runs/bevloc_none/run_1/evaluation_summary.json": "acf0c4da2c5f46071285cb37651c6c6e9b9fca1e3940c4aef05c28bb434e9b40",
+    "outputs/map06_six_v1/run_0001/runs/bevloc_stereo/run_1/evaluation_summary.json": "34e285938eccc7452f0bfe8e9d73a6daaf6aa798455ce2c8698221af0c74343e",
+    "outputs/map06_six_v1/run_0001/runs/loc2_none/run_1/summary.json": "34369a9fbd502b1653b8fb55cd8b05f3e733ff6904efeea044acc4fac2db4eb5",
+    "outputs/map06_loc2_recovery_v1/run_0001/report.json": "1deca6458928c4690c877339f1bbd97911afa54b36f3e717ee2a6bb110f189e7"
+  },
+  "map03_source": "reproduction/release_v2/overall_metrics.csv",
+  "map06_repeat_note": "BEVLoc none/stereo each completed both full22 runs; maximum observed repeat position deltas 1.780545612338863e-8 m and 2.5294292923718035e-8 m respectively; exact equality failed. BF and Loc2 groups passed.",
+  "map06_loc2_stereo_recovery": "Original 16 scenes plus six completed scenes, 22 all verified twice; consult recovery report rather than stale original queue failure label.",
+  "map_comparison_caveat": "Native maps differ in image source, CRS and extent as well as resolution. This is not a same-image downsampling-only comparison.",
+  "protocol_caveat": "BF first-frame GT-noisy initialization; BEVLoc periodic GT-GPS and GT yaw/error rejection; Loc2 per-frame perturbed GT-position reference. Not a common no-GT ranking."
+}

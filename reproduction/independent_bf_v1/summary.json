@@ -1,0 +1,66 @@
+[
+  {
+    "map_id": "03",
+    "arm": "none",
+    "scenes": 22,
+    "frames": 136237,
+    "scene_mean_ate_rmse_m": 3.00103362534516,
+    "pooled_ate_rmse_m": 3.4987123564353197
+  },
+  {
+    "map_id": "03",
+    "arm": "mask",
+    "scenes": 22,
+    "frames": 136237,
+    "scene_mean_ate_rmse_m": 3.1731966629599317,
+    "pooled_ate_rmse_m": 3.6255287218299634
+  },
+  {
+    "map_id": "03",
+    "arm": "stereo",
+    "scenes": 22,
+    "frames": 136237,
+    "scene_mean_ate_rmse_m": 3.1634823068890396,
+    "pooled_ate_rmse_m": 3.532624664610784
+  },
+  {
+    "map_id": "03",
+    "arm": "window",
+    "scenes": 22,
+    "frames": 136237,
+    "scene_mean_ate_rmse_m": 3.1617598869282073,
+    "pooled_ate_rmse_m": 3.530768236109269
+  },
+  {
+    "map_id": "06",
+    "arm": "none",
+    "scenes": 22,
+    "frames": 136237,
+    "scene_mean_ate_rmse_m": 4.452048200218858,
+    "pooled_ate_rmse_m": 4.628774504041051
+  },
+  {
+    "map_id": "06",
+    "arm": "mask",
+    "scenes": 22,
+    "frames": 136237,
+    "scene_mean_ate_rmse_m": 4.686712558109307,
+    "pooled_ate_rmse_m": 4.738395798709902
+  },
+  {
+    "map_id": "06",
+    "arm": "stereo",
+    "scenes": 22,
+    "frames": 136237,
+    "scene_mean_ate_rmse_m": 23.440771014685662,
+    "pooled_ate_rmse_m": 158.65942852438417
+  },
+  {
+    "map_id": "06",
+    "arm": "window",
+    "scenes": 22,
+    "frames": 136237,
+    "scene_mean_ate_rmse_m": 23.43993710137371,
+    "pooled_ate_rmse_m": 158.65937289312194
+  }
+]

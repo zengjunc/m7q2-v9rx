@@ -1,0 +1,32 @@
+[
+  {
+    "name": "bev-patch-pf",
+    "path": "external/bev-patch-pf",
+    "url": "https://github.com/ut-amrl/bev-patch-pf.git",
+    "commit": "cf142ddacdc15d203da9656184803720a30cb137"
+  },
+  {
+    "name": "BEVLoc",
+    "path": "external/BEVLoc",
+    "url": "https://github.com/rpl-cmu/bevloc.git",
+    "commit": "1aabed143321f9f204f8bdc027440328490ceb02"
+  },
+  {
+    "name": "robot-eye",
+    "path": "external/robot-eye",
+    "url": "https://github.com/klammecr/robot-eye.git",
+    "commit": "04c2f8c42ee18dfc0f5c311098f96d2727865d09"
+  },
+  {
+    "name": "Loc2",
+    "path": "external/Loc2",
+    "url": "https://github.com/vita-epfl/Loc2.git",
+    "commit": "2bdb09a586c39cce162606008317ea693126ad06"
+  },
+  {
+    "name": "tartan_drive_2.0",
+    "path": "external/tartan_drive_2.0",
+    "url": "https://github.com/castacks/tartan_drive_2.0.git",
+    "commit": "fe893b9b4132bfbd30ba84a839872b3a855e8176"
+  }
+]

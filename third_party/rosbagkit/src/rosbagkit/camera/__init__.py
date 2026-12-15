@@ -1,1 +1,0 @@
-"""Camera subpackage for rosbagkit."""

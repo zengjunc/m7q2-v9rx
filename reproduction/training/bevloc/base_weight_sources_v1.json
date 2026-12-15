@@ -1,0 +1,14 @@
+[
+  {
+    "path": "test/assets/bevloc/resnet101-5d3b4d8f.pth",
+    "source_url": "https://download.pytorch.org/models/resnet101-5d3b4d8f.pth",
+    "bytes": 178728960,
+    "sha256": "5d3b4d8f582ecf877bcefcc6c2ede3d231295a113152264c88a21911f1a53b05"
+  },
+  {
+    "path": "test/assets/bevloc/dinov2_vitb14_pretrain.pth",
+    "source_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "bytes": 346378731,
+    "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73"
+  }
+]

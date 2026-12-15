@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "audited_date": "2026-11-18",
+  "path_policy": "project paths relative to repository root; dataset paths relative to --dataset-root; no asset moved or deleted",
+  "profiles": {
+    "bf": {
+      "required_assets": [
+        "map03",
+        "bf-checkpoint"
+      ]
+    },
+    "bf-fast": {
+      "required_assets": [
+        "map03",
+        "bf-checkpoint"
+      ]
+    },
+    "bevloc": {
+      "required_assets": [
+        "map03",
+        "bevloc-checkpoint",
+        "resnet101",
+        "dino-base"
+      ]
+    },
+    "loc2": {
+      "required_assets": [
+        "map03",
+        "loc2-checkpoint",
+        "dino-large"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "bf-checkpoint",
+      "kind": "checkpoint",
+      "root": "project",
+      "path": "assets/bev_patch_pf/BEV-Patch-Net_e4_3.85.pth",
+      "sha256": "3f68cfbff682fba0f5666d218286edf321f5bf0bb2ed77114c5b5bc5487ceb05",
+      "bytes": 236274319,
+      "source": "作者 demo 配置指定的 BEV-Patch-Net 权重",
+      "distribution": "local_only_not_in_git",
+      "preparation": "按官方 Hugging Face repo_id/filename 下载后核对 SHA256；main 可变化，不匹配时停止。",
+      "profiles": [
+        "bf",
+        "bf-fast"
+      ],
+      "source_url": "https://huggingface.co/domlee/bev_patch_net/resolve/main/BEV-Patch-Net_e4_3.85.pth",
+      "source_evidence": "external/bev-patch-pf/config/demo.yaml; URL constructed from official repo_id and filename"
+    },
+    {
+      "id": "bevloc-checkpoint",
+      "kind": "checkpoint",
+      "root": "project",
+      "path": "outputs/final/deterministic_baselines_v2/weights/best.pt",
+      "sha256": "5813e52a25f0622f6af8072dc54dc83aa4c366d45d501d87140d4c2aca8ce1a5",
+      "bytes": 1342793017,
+      "source": "本项目 TartanDrive2 27/9 重训，best epoch index 5",
+      "distribution": "local_only_not_in_git",
+      "preparation": "无公开下载地址。使用本地保留权重，或自行训练并明确报告为新训练结果。",
+      "training_entry": "scripts/train_bevloc_paper_accelerated.py",
+      "profiles": [
+        "bevloc"
+      ]
+    },
+    {
+      "id": "loc2-checkpoint",
+      "kind": "checkpoint",
+      "root": "project",
+      "path": "outputs/final/deterministic_loc2_v1/weights/best.pt",
+      "sha256": "90060ef58dbd4db65f536ffc9c413445e2f5a2fe794f49c3be0e753288ec99eb",
+      "bytes": 258713013,
+      "source": "本项目 TartanDrive2 27/9 recovery 训练，epoch29",
+      "distribution": "local_only_not_in_git",
+      "preparation": "无公开下载地址；官方 KITTI 模型不能替代此权重复现冻结数值。",
+      "training_entry": "scripts/train_loc2_recovery_distributed.py",
+      "training_history": "outputs/training/loc2_full_recovery_plan_v2.json",
+      "profiles": [
+        "loc2"
+      ]
+    },
+    {
+      "id": "dino-large",
+      "kind": "pretrained_backbone",
+      "root": "project",
+      "path": "checkpoints/dinov2_vitl14_pretrain.pth",
+      "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+      "bytes": 1217586395,
+      "source": "Meta DINOv2 ViT-L/14",
+      "distribution": "local_only_not_in_git",
+      "profiles": [
+        "loc2"
+      ],
+      "source_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth",
+      "source_evidence": "docs/weights_manifest.json"
+    },
+    {
+      "id": "resnet101",
+      "kind": "pretrained_backbone",
+      "root": "project",
+      "path": "assets/bevloc/resnet101-5d3b4d8f.pth",
+      "sha256": "5d3b4d8f582ecf877bcefcc6c2ede3d231295a113152264c88a21911f1a53b05",
+      "bytes": 178728960,
+      "source": "PyTorch ResNet101",
+      "distribution": "local_only_not_in_git",
+      "source_url": "https://download.pytorch.org/models/resnet101-5d3b4d8f.pth",
+      "source_evidence": "assets/bevloc/base_weight_sources_v1.json",
+      "profiles": []
+    },
+    {
+      "id": "dino-base",
+      "kind": "pretrained_backbone",
+      "root": "project",
+      "path": "assets/bevloc/dinov2_vitb14_pretrain.pth",
+      "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "bytes": 346378731,
+      "source": "Meta DINOv2 ViT-B/14",
+      "distribution": "local_only_not_in_git",
+      "source_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+      "source_evidence": "assets/bevloc/base_weight_sources_v1.json",
+      "profiles": []
+    },
+    {
+      "id": "map03",
+      "kind": "map",
+      "root": "dataset",
+      "path": "gascola_official_google_EPSG32617_0p3m_082725.tiff",
+      "sha256": "12620a9f92aaba1e19b899972a9c283ff28afb4ddf21d333dfe065f9b9ba0381",
+      "bytes": 132163956,
+      "source": "作者补充 GeoTIFF",
+      "distribution": "local_only_not_in_git",
+      "meters_per_pixel": 0.3,
+      "crs": "EPSG:32617",
+      "profiles": [
+        "bf",
+        "bf-fast",
+        "bevloc",
+        "loc2"
+      ],
+      "source_url": "https://web.corral.tacc.utexas.edu/texasrobotics/web_UT-SARA-GQ/supplementary/TartanDrive2/gascola_EPSG32617_scale03_082725.tiff",
+      "source_evidence": "assets/maps/tartandrive_official/download_provenance.json"
+    },
+    {
+      "id": "map06",
+      "kind": "map",
+      "root": "dataset",
+      "path": "gascola_EPSG32617_scale03_082725.tiff",
+      "sha256": "0752864ea0f4684e4ea550369ee5683b2b22930fa861c462561a63380c8db5ff",
+      "bytes": 29882490,
+      "source": "历史本地地图；文件名误导，实际0.6米 EPSG:26917",
+      "distribution": "local_only_not_in_git",
+      "meters_per_pixel": 0.6,
+      "crs": "EPSG:26917",
+      "preparation": "无已核实公开地址；保留历史对照，不冒充作者0.3米地图。",
+      "profiles": []
+    },
+    {
+      "id": "calibration-multisense_intrinsics.txt",
+      "kind": "calibration",
+      "root": "project",
+      "path": "assets/calibration/author_tartandrive/multisense_intrinsics.txt",
+      "sha256": "2ee50554a3a123f15d6d3a7d39a61021aa5212974f095838618dc4fee2d56482",
+      "bytes": 2589,
+      "source": "作者 TartanDrive2 补充资料",
+      "distribution": "local_only_not_in_git",
+      "source_url": "https://web.corral.tacc.utexas.edu/texasrobotics/web_UT-SARA-GQ/supplementary/TartanDrive2/multisense_intrinsics.txt",
+      "source_evidence": "assets/calibration/author_tartandrive/download_provenance.json",
+      "profiles": []
+    },
+    {
+      "id": "calibration-extrinsics.yaml",
+      "kind": "calibration",
+      "root": "project",
+      "path": "assets/calibration/author_tartandrive/extrinsics.yaml",
+      "sha256": "4717dcb0ed4a3483fce790ce8839a45eba7426e16b5e48a9845ff174e82d83c1",
+      "bytes": 1887,
+      "source": "作者 TartanDrive2 补充资料",
+      "distribution": "local_only_not_in_git",
+      "source_url": "https://web.corral.tacc.utexas.edu/texasrobotics/web_UT-SARA-GQ/supplementary/TartanDrive2/extrinsics.yaml",
+      "source_evidence": "assets/calibration/author_tartandrive/download_provenance.json",
+      "profiles": []
+    },
+    {
+      "id": "calibration-tartandrive2_timestamps.zip",
+      "kind": "timestamp_reference",
+      "root": "project",
+      "path": "assets/calibration/author_tartandrive/tartandrive2_timestamps.zip",
+      "sha256": "5fde0699f3aa1cf5edd9b0c3b55fe0fcdf2a6e7abe2d021195684e3bd4b5fbb8",
+      "bytes": 1193052,
+      "source": "作者 TartanDrive2 补充资料",
+      "distribution": "local_only_not_in_git",
+      "source_url": "https://web.corral.tacc.utexas.edu/texasrobotics/web_UT-SARA-GQ/supplementary/TartanDrive2/tartandrive2_timestamps.zip",
+      "source_evidence": "assets/calibration/author_tartandrive/download_provenance.json",
+      "profiles": []
+    }
+  ],
+  "dataset": {
+    "name": "TartanDrive2",
+    "version": "author_published_vo_foundation235111_bagclock_v1",
+    "split_file": "configs/splits/tartandrive2.yaml",
+    "split_sha256": "b964adcd93494d625a30b25f7635d7053bef8c5626be1cf691adc31717fa9a66",
+    "manifest_provenance": "outputs/dataset_author_refresh_v1/dataset_manifest.json",
+    "scene_counts": {
+      "train": 27,
+      "validation": 9,
+      "test_seen": 6,
+      "test_unseen": 16
+    },
+    "test_order": [
+      "2023-11-14-14-52-22_gupta",
+      "figure_8_2023-09-14-12-48-02",
+      "figure_8_morning_slow_2023-09-12-11-06-32",
+      "gupta_2023-09-14-11-12-19",
+      "warehouse_gupta_skydio_2023-09-13-16-45-20",
+      "warehouse_to_fence_2023-09-12-10-19-17",
+      "2023-11-02-16-00-43_down_meadows",
+      "figure_8_to_turnpike_pt2_2023-09-12-12-28-48",
+      "meadow_turnpike_2023-09-14-13-35-35",
+      "rough_rider_2023-09-14-12-57-00",
+      "sam_loop_2023-09-27-13-04-54",
+      "turnpike_2023-09-12-12-39-19",
+      "turnpike_2023-09-12-12-53-32",
+      "turnpike_2023-09-13-18-09-45",
+      "turnpike_2023-09-13-18-37-40",
+      "turnpike_2023-09-14-13-20-40",
+      "turnpike_skydio_2023-09-13-18-00-11",
+      "turnpike_flat_2023-09-12-13-11-44",
+      "turnpike_2023-09-13-18-42-57",
+      "turnpike_flat_2023-09-12-13-42-26",
+      "turnpike_2023-09-13-18-15-03",
+      "2023-10-26-14-42-35_turnpike_afternoon_fall"
+    ],
+    "scenes": [
+      {
+        "sequence_id": "2023-11-14-14-52-22_gupta",
+        "split": "test_seen",
+        "frames": 3352,
+        "gt_sha256": "a80346ee50f79aa4c96d1c96fa96c39d8517a6089b5ac79db9d83b6f0e10788a",
+        "timestamps_sha256": "f9404c04e0cd3b95c1a4b95bcd8b65204d3c366b82955a74e14ba03c01389e88",
+        "vo_sha256": "906c15106b304e6234ccf79c581e03dde99cdc563e73396324919b11b2475a11"
+      },
+      {
+        "sequence_id": "figure_8_2023-09-14-12-48-02",
+        "split": "test_seen",
+        "frames": 4938,
+        "gt_sha256": "a96b2feebc04af45049408cf77e0e17b6ca3b979ff3becbca240cace270cb79f",
+        "timestamps_sha256": "f5869804fee28a30d8ab7a79e64701cacbfca8dd8f0dd3fa70d097a7ee2d4fa2",
+        "vo_sha256": "35ece5fa7aa950257dbe7dc115656be768b60ef21d6a8c2827dc7845fedba3ea"
+      },
+      {
+        "sequence_id": "figure_8_morning_slow_2023-09-12-11-06-32",
+        "split": "test_seen",
+        "frames": 16985,
+        "gt_sha256": "496432e217257f05000b5d15ec0d82771558fbfb29d5a500ede665a25306f865",
+        "timestamps_sha256": "6b89f4dbb5da83cdf498df2c73bd798adadb420a92731aacb4f257deeeb48a88",
+        "vo_sha256": "f8dcf66fa0a3ca9a3e8bb349c8286f30fde58bf7a753cc1181a696a719d0bbfb"
+      },
+      {
+        "sequence_id": "gupta_2023-09-14-11-12-19",
+        "split": "test_seen",
+        "frames": 9189,
+        "gt_sha256": "d8229dc169c6c83e6805180aeddf01ed86552f5b0ee2101968a1230dd7f8c629",
+        "timestamps_sha256": "6c5cf5ccb624bb7b60776d6df38edb5765f940881782c394e320c2bcdc09fdea",
+        "vo_sha256": "507a0bdb75e7bf7348f29a6109502bf6294c49375c9949d7f4cf746da4f2555a"
+      },
+      {
+        "sequence_id": "warehouse_gupta_skydio_2023-09-13-16-45-20",
+        "split": "test_seen",
+        "frames": 1577,
+        "gt_sha256": "c000a158f681355e62379510eea8437a75adec068d7fc2d34f541dde08b45930",
+        "timestamps_sha256": "f7c2b7ef5074e6db97efaa12381d13a50b7d726e51214441608bddb53ccf6488",
+        "vo_sha256": "69d1ae7865ebde315cba9363c4eb1bf98e7ac51a3d4652409e0ad14a74f3e17f"
+      },
+      {
+        "sequence_id": "warehouse_to_fence_2023-09-12-10-19-17",
+        "split": "test_seen",
+        "frames": 843,
+        "gt_sha256": "64295f174bc8b1a4ef464e4892660395e79529d05ba25793322abc99704b1dec",
+        "timestamps_sha256": "182003d5d3db5e13d2fe58a787d678ead17fb9c9d6613ff0dbb683da659a49bf",
+        "vo_sha256": "d7226a3ee099fab0f36eb9aacdd6721e32ac541c5777e616826856da9d0fc7f1"
+      },
+      {
+        "sequence_id": "2023-10-26-14-42-35_turnpike_afternoon_fall",
+        "split": "test_unseen",
+        "frames": 11601,
+        "gt_sha256": "42f87057c5071f72e63d98683a106cf0a6fb1d998716300e9049c1554cd89660",
+        "timestamps_sha256": "eba2d624a8c740fe460ca6ed47db1dcb6428057be1e9475e5337bdf9a8e750b8",
+        "vo_sha256": "f07db87672919532dd623c5278d192e71f85c0bb681d8d8a2c32ae8522d845ea"
+      },
+      {
+        "sequence_id": "2023-11-02-16-00-43_down_meadows",
+        "split": "test_unseen",
+        "frames": 2285,
+        "gt_sha256": "81827d31ed640ebb6ee8d6ca94ff337686691f730872e54b2097337b696b31e3",
+        "timestamps_sha256": "a0061552ecb92bae46965611d14af551ec4dee753f5e5724ee656aa6eb9d6cc4",
+        "vo_sha256": "5fc7c4765395d8638cf8841bf626ba2cd2f613c14ffb2bea497220c5cac00690"
+      },
+      {
+        "sequence_id": "figure_8_to_turnpike_pt2_2023-09-12-12-28-48",
+        "split": "test_unseen",
+        "frames": 2249,
+        "gt_sha256": "b61435bede0a24743f546a90f69d14fd59cf54820beb0dae5ed984c8c510733f",
+        "timestamps_sha256": "c7597c5b5bae99316fea712100da48415b79fdc79cea91f258e482be89f8a827",
+        "vo_sha256": "ab43cce2b04bd506f443af49b4d62b417a86893ce49320a501e995e89cde4d73"
+      },
+      {
+        "sequence_id": "meadow_turnpike_2023-09-14-13-35-35",
+        "split": "test_unseen",
+        "frames": 4260,
+        "gt_sha256": "3d55e5bc055f1f0e488b802cd4b98c480ca22c56f070cd368a3f0822f2d71413",
+        "timestamps_sha256": "d7becfe663e9880992ecb6e66ce02061b6ae342a173771e40f3fe40e2c22d0f2",
+        "vo_sha256": "dcb855d08ee984ec754a0abf6721d685dfdb5cc7a64bdbbfd6560e7a0c0c5203"
+      },
+      {
+        "sequence_id": "rough_rider_2023-09-14-12-57-00",
+        "split": "test_unseen",
+        "frames": 7798,
+        "gt_sha256": "645b58894b0a6511e9b1ed43b5be12827221c8ef93139cf0fa2549f9059d31ed",
+        "timestamps_sha256": "5113a61b59488f8bb5351a24aa98d313e1d2f03d4f53ab8a30ed405c589d0991",
+        "vo_sha256": "5e6c195f8534b127b19a7b0a030a5368b1e47afb53e340842fe449f76ea7770c"
+      },
+      {
+        "sequence_id": "sam_loop_2023-09-27-13-04-54",
+        "split": "test_unseen",
+        "frames": 7083,
+        "gt_sha256": "abfaf4843f44d072b989518245c28b22289772a16816f37a5a1327def279bd81",
+        "timestamps_sha256": "c4b345150f5602016299a86716473bbe2083292850c23063c21278641fe369ae",
+        "vo_sha256": "6558347fc8a0b9ce878f483d69e643d1d4e94ae8c65a5f52e150241bf06f933a"
+      },
+      {
+        "sequence_id": "turnpike_2023-09-12-12-39-19",
+        "split": "test_unseen",
+        "frames": 1405,
+        "gt_sha256": "86f312423628faf921c55c786c35b0f50287b8ac117d7b5da511f8c015cd66f9",
+        "timestamps_sha256": "7b81a360e1c684adaef3a84b4ac591eda5974265d57423e0d7fede2f395661dc",
+        "vo_sha256": "c77126ed7c68128d0b344ea40f42667c1e00bd3a17d61fe66f7ad7ee2a694c15"
+      },
+      {
+        "sequence_id": "turnpike_2023-09-12-12-53-32",
+        "split": "test_unseen",
+        "frames": 6624,
+        "gt_sha256": "7a5d8bc27a01af0190274de82e6da83b9cd46d793f3ec2c6225c6408377d00d5",
+        "timestamps_sha256": "82344e54d225cf07fb0e06e1bd1320187f118890507c1c1cbdba0fab5f26a6aa",
+        "vo_sha256": "b9db87abd212d01829cd30d96c582bb5974b37070a446b9c7183fc82c6249431"
+      },
+      {
+        "sequence_id": "turnpike_2023-09-13-18-09-45",
+        "split": "test_unseen",
+        "frames": 2298,
+        "gt_sha256": "eadd219b163f92f9caf305cd6b1cc34413998696e83f6dec5f78a7835f13e021",
+        "timestamps_sha256": "7c3b3dcedaa0c4b176417609afb241b5e7db7529befb7a7af9fe5a56b0108cc4",
+        "vo_sha256": "41e33b3d5455a8880010a5d54465f04a0144020e3fb3b61294dd82048a6a36c6"
+      },
+      {
+        "sequence_id": "turnpike_2023-09-13-18-15-03",
+        "split": "test_unseen",
+        "frames": 7317,
+        "gt_sha256": "6a718f622650b696b50a8d9336fa8277e0f85a5e3d290beafc51cf4b8952351c",
+        "timestamps_sha256": "3913c83e2c208ac3c7b73f5b10eabf5a37def71b04d990e94d626ef3213672ff",
+        "vo_sha256": "f50114fb87756d70e6f4fab037251078e27c00fc384b5bbb4ee0b806568b602d"
+      },
+      {
+        "sequence_id": "turnpike_2023-09-13-18-37-40",
+        "split": "test_unseen",
+        "frames": 2543,
+        "gt_sha256": "a0d45fa6353d80cab1c702c56eb578c0c46d5fd710f82b0464c4ea43d1929edb",
+        "timestamps_sha256": "3bda5d8caa96fd7661f077d309bd113bb239fa3f0a6e56f011515bf138772cd5",
+        "vo_sha256": "c0a8d420f068512f480e594ec0321009498a7afbc89adfeb1fd675020f8e5578"
+      },
+      {
+        "sequence_id": "turnpike_2023-09-13-18-42-57",
+        "split": "test_unseen",
+        "frames": 5759,
+        "gt_sha256": "77c2ddeb92c6c13f67dad473365560505df8e89210389dd50219c732a40de34f",
+        "timestamps_sha256": "821198b7308813ab900c442dbe48fdb2b5ec0cfbb0aad922c51f82c60ef47113",
+        "vo_sha256": "030d2b7781c9e176c1f1ad7dee8182ee47fd9410d619acfece918d18f487e9d7"
+      },
+      {
+        "sequence_id": "turnpike_2023-09-14-13-20-40",
+        "split": "test_unseen",
+        "frames": 7573,
+        "gt_sha256": "31e00055c55ef0e900718306e108e4f6606f0d60e4c6bbf9206bb73a2dc667e2",
+        "timestamps_sha256": "785379c21662e788e63bb5ec0bf57ffd54129682370609c306f07671b8a6bbbd",
+        "vo_sha256": "6a8a4cd55d879cbfa53ee992c170a32c45bbc6295efe32a04b04c4380a01af5f"
+      },
+      {
+        "sequence_id": "turnpike_flat_2023-09-12-13-11-44",
+        "split": "test_unseen",
+        "frames": 7921,
+        "gt_sha256": "a27f9deacbee94ad5359ca065b913fdec8144bf4abf109415c00a7eca496ec08",
+        "timestamps_sha256": "7226952779684c07a274a421a1f14053188e2bfb6f27f1cc772768aaa9901d23",
+        "vo_sha256": "5130fcb689ba68ce24dd8bbd6b047d9b3c2edeceba74bbb3860700f0374d735b"
+      },
+      {
+        "sequence_id": "turnpike_flat_2023-09-12-13-42-26",
+        "split": "test_unseen",
+        "frames": 19177,
+        "gt_sha256": "e34f16fae6b2ac3bf26e425722a6c5bedd321f140db69f83d03e3cf21a13fd95",
+        "timestamps_sha256": "2cb05359c96be5e5f30d731c12065f201414b35e728594e2e4bfe125619c9eec",
+        "vo_sha256": "f599c25f3da838ba6d6de61cb42d12ad4e72de0074c4b1628da86d9b40473889"
+      },
+      {
+        "sequence_id": "turnpike_skydio_2023-09-13-18-00-11",
+        "split": "test_unseen",
+        "frames": 3460,
+        "gt_sha256": "cd72e4e28c551ba701e1fce00a6f26794ea28a8d744f439371efdf2a598a5879",
+        "timestamps_sha256": "0384881bfd3cb399cb0ed04c53b3fcddeb181823dc8311654f77fe9950be6d51",
+        "vo_sha256": "e74ace784f3218c3d292c63ab77b343a7f20a853f02f18868c6fc5043e0f6128"
+      },
+      {
+        "sequence_id": "2023-10-26-15-32-25_turnpike_warehouse_fall",
+        "split": "train",
+        "frames": 4415,
+        "gt_sha256": "65152ef049490127696b62d596c68727ed3b38a13daf6bac856f93a811add4b7",
+        "timestamps_sha256": "5856d9cc6bc6f1baa46f42d666d25c64d293b91bbbb9a57a84e399fbd7ffd54d",
+        "vo_sha256": "86dd8dd6217058842b911746591d80588d1c4bfb5e511f66452de5d9f117162e"
+      },
+      {
+        "sequence_id": "2023-11-14-14-24-21_gupta",
+        "split": "train",
+        "frames": 523,
+        "gt_sha256": "dcdeefe88e7926bacabded95e52e543be0d1d9e1ecde583f5f66a7bda7198969",
+        "timestamps_sha256": "79a4e124d912f4a524ddae62781ac8dbd0ff6be6e8e46882229c1c37d745f337",
+        "vo_sha256": "84fe27e10944b647e15cc624b8c263dffdcde5c1e7e00f49d8921222193d81ab"
+      },
+      {
+        "sequence_id": "2023-11-14-14-34-53_gupta",
+        "split": "train",
+        "frames": 2629,
+        "gt_sha256": "cb8739523a06235a96ff8f5929a92a62aca3b62160ff879203ae0b6a08479e1e",
+        "timestamps_sha256": "278940b30099cd4ebc693b29b2c4ce35aab769bda7175922d1e017cf119fa5d1",
+        "vo_sha256": "ed94a8e2ae7bba93847c34a3c6e2a2251e656511285cc134ab2977540078cd70"
+      },
+      {
+        "sequence_id": "2023-11-14-14-45-20_gupta",
+        "split": "train",
+        "frames": 1637,
+        "gt_sha256": "b1266b0ee391d0414931b608110726aeb0e1e42b76ed661e1fce82255b28d40c",
+        "timestamps_sha256": "36016925f7787d100550dd96f600e8672f8707361cf9b16740d3f554d3831b88",
+        "vo_sha256": "48842a9ce7d0922f85c925eb8974d6035c7d0fd98f5931444afcba854051e098"
+      },
+      {
+        "sequence_id": "2023-11-14-15-02-21_figure_8",
+        "split": "train",
+        "frames": 3378,
+        "gt_sha256": "967d6640dbf3bc2cd91d5127bd118187d1b0a50de1affc1a36b56ccda194a933",
+        "timestamps_sha256": "6dab44bec284cd7423d28cc85c7360e5f41540b088e358c870fb34f9016bebb6",
+        "vo_sha256": "643b49ec32601f73041ceaa53c6404a549bfcb1beb2a02329b53ccef88396121"
+      },
+      {
+        "sequence_id": "2023-11-14-15-11-49_rough_rider_turnpike_loop",
+        "split": "train",
+        "frames": 4676,
+        "gt_sha256": "1e4c2c6deae403d217475d771471b68b2f593993ba37a1526a440822bbd77e10",
+        "timestamps_sha256": "cc8a37ddacd813262bd235a5d9f0f5af51871f66e2d314587d15620a8d20c0f1",
+        "vo_sha256": "9a7225e65f3e6fbbb46653ef086c7f85146154b9163df8c94c10a210b0d6a925"
+      },
+      {
+        "sequence_id": "2023-11-14-15-22-01_figure_8",
+        "split": "train",
+        "frames": 2202,
+        "gt_sha256": "f11fea4dd75bdd55d6bb5af029da4691f1bb0f77bfaf7ca8f95d12c279e39485",
+        "timestamps_sha256": "b472f8126c35d9036be853f73dbc7dd32a3bbd49080123d677a90edb9d636305",
+        "vo_sha256": "32ff822cf3253b6f13ecff965705bbf7550e430b75bcf05367c98f8909bccc95"
+      },
+      {
+        "sequence_id": "figure_8_2023-09-13-17-07-51",
+        "split": "train",
+        "frames": 5361,
+        "gt_sha256": "ba6abbadf5d4fcb4bb6485e56fe6d42ec2836bea1a243585b4f5653f20bbd35d",
+        "timestamps_sha256": "d586edfd4369eaf4fb9180109774a2b3113a47dec59ac047e8813dc3e32e2c94",
+        "vo_sha256": "a30138ebb75b8ed360d790e65d97146c5e9446c2dbb8c7ff2d7ae52ef6819248"
+      },
+      {
+        "sequence_id": "figure_8_2023-09-13-17-24-26",
+        "split": "train",
+        "frames": 7484,
+        "gt_sha256": "504a10a9305daf3c7e19e36dd3db1611e89e06701de029804dca869b339994fa",
+        "timestamps_sha256": "d80cae6930e60f4236a7013b8c0b5863ef65e8f3d38dd85963a46dc505dffa5a",
+        "vo_sha256": "8cfa2b9a4680221256ec5e648236d0fe648d952c618145a512d8cbdec7eafd2c"
+      },
+      {
+        "sequence_id": "figure_8_2023-09-14-11-37-49",
+        "split": "train",
+        "frames": 3613,
+        "gt_sha256": "0c78fd7f8db7eca2068f6395e36f8c00fe92e298aee18fd60fba14fc102020d6",
+        "timestamps_sha256": "07e924a83871650d370af298bb642a5c9d1b46a75a666b86c99e60ca8fc76dbe",
+        "vo_sha256": "162d2539c7f86864925b4976f46e09809b2663eebca9eddb180aea78c580007e"
+      },
+      {
+        "sequence_id": "figure_8_morning_2023-09-12-10-37-17",
+        "split": "train",
+        "frames": 16464,
+        "gt_sha256": "62c7e6445d708de2eb3586e9aed12195bbf894aea12efffe684439b935011f8f",
+        "timestamps_sha256": "00d9bc74b7a452b41f4eb3d48f6991e9c806d78dffc01a27dc8db1b8a07a6c69",
+        "vo_sha256": "73a2aa978e39658c25e1fc6711a1caf7a63497e56f177e74b26e3a81296ad3ae"
+      },
+      {
+        "sequence_id": "figure_8_to_turnpike_2023-09-12-12-22-45",
+        "split": "train",
+        "frames": 2074,
+        "gt_sha256": "f1947106ec187a07224d208f77a14e6930fdfcea1a9d3f7f285db199628942c4",
+        "timestamps_sha256": "2fe29c28c22f0b4b97d551f28ab03a64718d70143ec8902659739d072d179b31",
+        "vo_sha256": "ae35347a8bc87a412ce859e0c613fb7c28acf305f26a29fab696008aad13504e"
+      },
+      {
+        "sequence_id": "figure_8_turnpike_2023-09-13-17-40-27",
+        "split": "train",
+        "frames": 2918,
+        "gt_sha256": "910ffd673b4856915c123461dec4c4c03bc9e3acaee483f5b11f97ac61c8f353",
+        "timestamps_sha256": "5f23e24fc47fa0aac11feb6156dc2c9df5bb8a72b2e1feb0935cae2293d2c1ad",
+        "vo_sha256": "e2ecde8ef7462e5154b1548f2f71f504b3249709ed9acaa4daf3c6e92fc7ec78"
+      },
+      {
+        "sequence_id": "gupta_2023-09-13-16-57-23",
+        "split": "train",
+        "frames": 3325,
+        "gt_sha256": "d3dda5ed2a5b83f0c7122daf043080547d2f3718debf9cfe8326522b3bd3261f",
+        "timestamps_sha256": "b4dddca8dde0ba8804e66fd9fd274fd61f9eb9cb8ef5e13dea1f23e18a0450e3",
+        "vo_sha256": "e0fd697ae4d0acf6a79525c886e6684db17c4432ab092c5de707ff9424c0c8ac"
+      },
+      {
+        "sequence_id": "gupta_2023-09-14-10-47-09",
+        "split": "train",
+        "frames": 7812,
+        "gt_sha256": "73694a200df0ab95ee4a240edb51e521a4682ccba4e8dc403e2ad821a3437467",
+        "timestamps_sha256": "ab20c6ab7e45c02ae87401aafd45833c0f72ef5db52d1716c843dc3fe71a15c6",
+        "vo_sha256": "cf80cf1a5818c197f5b48e29faa7e64023f72187ae393843a69051cbe20070cf"
+      },
+      {
+        "sequence_id": "gupta_skydio_2023-09-14-11-03-09",
+        "split": "train",
+        "frames": 2075,
+        "gt_sha256": "1b767d7323cdfdd9ac1a551811f95734b8d05a0fb261f316ff7af954d3ed3edb",
+        "timestamps_sha256": "484f8a763ba1d677eaa4e177a98f3c1489e09fdc09acefa632facfdb503c3bf0",
+        "vo_sha256": "eacd7e6d954870c6987603d21be5a875e4bdbd9191cf944ab7043fa197a3e5bc"
+      },
+      {
+        "sequence_id": "meadows_2023-09-14-11-45-21",
+        "split": "train",
+        "frames": 404,
+        "gt_sha256": "742ce33da81b207127308ec82caf5b64b5f3f1f8219f15ce58d784dc85c5e2d9",
+        "timestamps_sha256": "92987c5b6e192f224b106b0bc9c251b10c126eb2ce9b84480022fd554b272d49",
+        "vo_sha256": "3c36b366ae6a4aa2342d1fd891af95a8811701e1063d444832a8f185d1021a28"
+      },
+      {
+        "sequence_id": "meadows_2023-09-14-12-05-05",
+        "split": "train",
+        "frames": 563,
+        "gt_sha256": "79cee5523e58df5901a948752dc0601feedeb4ccbd5f5c92c7bc89fa2fb7908c",
+        "timestamps_sha256": "5883be5c6e5a4651762326a1f16562b4a716a3f322312e68b66ee83d5d5512d5",
+        "vo_sha256": "1f0145f8da8593ea50b668923cbf92b18a6063ba997b1e696b11a033caa4b51a"
+      },
+      {
+        "sequence_id": "meadows_2023-09-14-12-08-57",
+        "split": "train",
+        "frames": 4489,
+        "gt_sha256": "b4fd876a51e07c0d5edfa1b9f381b2c1739ddfacc09d2eacde651de7c77fd111",
+        "timestamps_sha256": "3286ff3d71d112cdf41e933316a986719ef28a174e1fd696a5b88b4facf95275",
+        "vo_sha256": "a00a66fbec90e55b65daacaad1005742a58ebd52fcbd9677cf3c19c5c3401ec5"
+      },
+      {
+        "sequence_id": "meadows_2023-09-14-12-18-22",
+        "split": "train",
+        "frames": 2264,
+        "gt_sha256": "e3a3c0f0b4d021a445a115257fd0bc362a683a9295e5d6173514d9898a660c9d",
+        "timestamps_sha256": "54f67e5f9b144f2655134fabd28a532c1150ff2745577a535247aeba02fad0e9",
+        "vo_sha256": "4d9152977e50338ea65566513f9b1572a26c644e5f7d920e93e5a8e486c7791f"
+      },
+      {
+        "sequence_id": "slag_heap_2023-09-14-12-23-05",
+        "split": "train",
+        "frames": 1719,
+        "gt_sha256": "e0fb7cfd61d19570898dfae53ba9b541720a0b7a33bddd89c85df9d9ff30a3f5",
+        "timestamps_sha256": "c6f811e71437839a433fc66fd179b61231c99b854ebd053902c13bf25c5edcd9",
+        "vo_sha256": "2054c19b820ce1d70215403fa4c31ffb09d770f40b3d948050a386f0e811997f"
+      },
+      {
+        "sequence_id": "slag_heap_skydio_2023-09-14-12-32-13",
+        "split": "train",
+        "frames": 1801,
+        "gt_sha256": "52b5ca9fc661503aa29b034f71fb61fb43f561a760e7ddd958a72a154c42ef26",
+        "timestamps_sha256": "dc9d3139d76d0b2469e3e531cbd117980f94438cd583e0fd095bcbde87de6313",
+        "vo_sha256": "43662449891a2ef6b90b7ff955b44c70abfb3cec5480e263ea1f55bc8293b599"
+      },
+      {
+        "sequence_id": "turnpike_flat_2023-09-12-13-08-55",
+        "split": "train",
+        "frames": 608,
+        "gt_sha256": "1a3fa8db3fa64363373105b024a47f1a6a9cd892d9fa9ede11f2c205e3312a0d",
+        "timestamps_sha256": "cf6c7e59db7ec80fc9fb51347a6a17339b565b8b302171e0e6a32c1ffb6da823",
+        "vo_sha256": "51f4ce70080d917bd8fe54ce51ae340dd2ad5f4d7e71bb7dd0e6db8993e5e46b"
+      },
+      {
+        "sequence_id": "turnpike_to_gupta_flat_2023-09-12-14-31-21",
+        "split": "train",
+        "frames": 2381,
+        "gt_sha256": "82153bd3abb8cd5b18e4d6532f1463bee0b731be558e56c742460154699e4638",
+        "timestamps_sha256": "a545862af4c3cc69f8b16cc83e09a329de4af5ca57f73d58d43ad43e70e8797d",
+        "vo_sha256": "394f3bf73c7720c88891bfa8f66e18b3ebaf41630ae4e3fc0a93f920f7c4c1a8"
+      },
+      {
+        "sequence_id": "turnpike_warehouse_2023-09-13-19-03-05",
+        "split": "train",
+        "frames": 2896,
+        "gt_sha256": "907b0b93e5435f0670707765867fca0541011cfb8a5cbc4a67e50a9b965d22c5",
+        "timestamps_sha256": "ff67522cc89b6306065cc228671b9a8918999383d2381835115daf294537b73f",
+        "vo_sha256": "d6297fdf7d6611bcc5c2229c1d71da0e6a0663460d7c37487057738603ee2367"
+      },
+      {
+        "sequence_id": "turnpike_warehouse_2023-09-14-14-07-12",
+        "split": "train",
+        "frames": 2747,
+        "gt_sha256": "3d0462251eebe29bb08bcbc95976390c0399b07abb1fcf29c2e9fa99fe95605c",
+        "timestamps_sha256": "1e22c8913f3ea7c78811805c5f2be5aa676b4d81bbb07dc8a42814558370500d",
+        "vo_sha256": "b382af2b027d8d2cbf86ca7987bd8246b1ac4cdcdd62cda6b458d45848a12a5f"
+      },
+      {
+        "sequence_id": "warehouse_gupta_2023-09-13-16-52-58",
+        "split": "train",
+        "frames": 1977,
+        "gt_sha256": "462e8964f292139f994fa292973f372f5967b9e567eda9e0ca26095840c82a41",
+        "timestamps_sha256": "0a2777d0b74c3fff764176cb928e4977e3cacf143be19537c0d38c34d8f19113",
+        "vo_sha256": "5b1067b62e9008143774347fba6d9b9172a63459043a6141e526e8cecf1e7d2b"
+      },
+      {
+        "sequence_id": "2023-11-14-14-26-22_gupta",
+        "split": "validation",
+        "frames": 1716,
+        "gt_sha256": "96bfb3a758ae04bd019d7dd5c865e3f0a11d298b19beba7d7553e3d328c806ad",
+        "timestamps_sha256": "98af3fdd0ec71922ac4535b0ba89737bd1b7ddbe4f0c1b371a3fe51b6559dfe9",
+        "vo_sha256": "91bdf35510229301186fefe0734c2497b472ca926762efbbeb783fda269e06cc"
+      },
+      {
+        "sequence_id": "gupta_warehouse_2023-09-13-19-12-49",
+        "split": "validation",
+        "frames": 770,
+        "gt_sha256": "6c1e995289f93b36579d63f523f8a32fce50a00b276e361ffd322c51aa7c31bb",
+        "timestamps_sha256": "bf995933f9ff8e31d022e9aa1b1ccb4b84918da1c85112c5bd11869bf8964b25",
+        "vo_sha256": "e31707596c6def593f368389d584b9cff0a0f1cd333b32488507ff2eaf0ec69d"
+      },
+      {
+        "sequence_id": "meadows_2023-09-14-12-07-28",
+        "split": "validation",
+        "frames": 453,
+        "gt_sha256": "de1f0748b06bdfb01bf0545f97b8794668251522c511f1044b6201c8fe893c18",
+        "timestamps_sha256": "87bcd721282808db7d68a9c93281b210b9272533f91c44b076f11657af36026a",
+        "vo_sha256": "5341b21ba2c13d8649f48ce9ca5a060f0810e723d8d25ae253790d1dc216e959"
+      },
+      {
+        "sequence_id": "slag_heap_skydio_2023-09-14-12-39-40",
+        "split": "validation",
+        "frames": 489,
+        "gt_sha256": "122443d2daa185608a5407c3623e760b8c72a18be29263296caa9eddbd971574",
+        "timestamps_sha256": "14ea70b21d873a702d368608d420b5c048dc715ecd97603753689ec7b2fd4105",
+        "vo_sha256": "b231553cb2427158dd27aa348a72e9f5caa9b9259dd03badf26a334dd35c03bd"
+      },
+      {
+        "sequence_id": "turnpike_2023-09-12-12-42-49",
+        "split": "validation",
+        "frames": 878,
+        "gt_sha256": "9b7f6ef2a8a4412a260a75b6a56a36f625bd6c4a8998ab3642e22d3e8db9acf6",
+        "timestamps_sha256": "057de84bc9b402dc9fab09526994f4cca8b11f78ebf64f1fc87154e5c6d528b8",
+        "vo_sha256": "6ef68cf1d98daef8f4c7620f82e4b3916c1e153a3554eabbfe2fbf14e805eba1"
+      },
+      {
+        "sequence_id": "turnpike_2023-09-12-12-47-34",
+        "split": "validation",
+        "frames": 471,
+        "gt_sha256": "98afed138bbf8c5f9ab6c1a6c38b880fbda6f68c743aff295702ace31bf9e06d",
+        "timestamps_sha256": "3420b9649353f62dc0a9c7cbf8ea6e4ca17529b72afaf20b32a27cedf7e936c3",
+        "vo_sha256": "ee12bf269d49558e3fdbb4cd48b34057d9de8b54e8a4df98a98e4e4930264e35"
+      },
+      {
+        "sequence_id": "turnpike_flat_2023-09-12-14-16-06",
+        "split": "validation",
+        "frames": 301,
+        "gt_sha256": "e7541d5ea457465ce2145e3b82aa17a825002b5438e8783400d1d7c4f753d6b5",
+        "timestamps_sha256": "f9c558ac9a4146c5a4352c8d07f1bc7973b582073f6a7c859a709f240e0697b7",
+        "vo_sha256": "0ccc7bda90809accbedcf592181eb43b143a3d1404c0e5ab872923665c8ec525"
+      },
+      {
+        "sequence_id": "turnpike_flat_2023-09-12-14-21-03",
+        "split": "validation",
+        "frames": 5210,
+        "gt_sha256": "5c7098dfd56781ddf8cb7258b6803906db04142845b5720e076903d2d1eae81c",
+        "timestamps_sha256": "23767cb1c484f2bc81104a42492182ac099cad0b8ae9b309cde70a12039bec35",
+        "vo_sha256": "0ad88b4c2f388dc5f8313d395120e75602f8fc2f861c99599de7f41064b9b706"
+      },
+      {
+        "sequence_id": "turnpike_skydio_2023-09-14-13-57-56",
+        "split": "validation",
+        "frames": 472,
+        "gt_sha256": "309e0d5880a7bb5274c4f14ffd7b1b0852f1b4cfc27ad718fbb43b51c0e58225",
+        "timestamps_sha256": "d9b08b7a537e2bb929bdc3751e05d768d33828d880f190aecc230c94d536fd83",
+        "vo_sha256": "e4227e349420d882b7de38f7a6728c080d844751d32ed1ae67510003c7f5a12e"
+      }
+    ],
+    "frozen_manifest": "reproduction/dataset_manifest_author_v1.json",
+    "frozen_manifest_sha256": "64119195d3bcc5939f8d7e5b3a3178be8ce702f469a2ddc9ae268d49a9ac1474",
+    "manifest_note": "The frozen manifest retains historical root as provenance; release entrypoints rebind runtime root and never require that old absolute path."
+  },
+  "module_weights": {
+    "invalid_depth": "none",
+    "stereo_consistency": "none",
+    "short_window": "none; requires its base model observations and declared motion input"
+  },
+  "preservation": {
+    "all_existing_weights": "retained_in_place",
+    "all_existing_data": "retained_in_place",
+    "historical_outputs": "retained_in_place",
+    "archives_are_not_deletion_authorization": true
+  },
+  "download_note": "Links are recorded local provenance, not rechecked over network during this organization. Local trained checkpoints have no invented URL."
+}

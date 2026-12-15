@@ -1,0 +1,294 @@
+{
+  "accepted_at": "2026-11-19T04:43:36.516621+08:00",
+  "protocol": "independent_scene_seed42_v1",
+  "passed": true,
+  "validation_scope": {
+    "scenes": [
+      "turnpike_flat_2023-09-12-14-16-06",
+      "meadows_2023-09-14-12-07-28"
+    ],
+    "frame_counts": [
+      301,
+      453
+    ],
+    "selection": "two shortest validation scenes by frozen frame count; full scenes; selected without accuracy results",
+    "note": "Finite full validation scenes; not an exhaustive permutation proof for all22 test scenes."
+  },
+  "exact_comparison_counts": {
+    "single_order_parallel": 72,
+    "cross_gpu": 36,
+    "short_window": 12,
+    "total": 120
+  },
+  "BF_unity_controls": {
+    "maps": [
+      "06",
+      "03"
+    ],
+    "stereo_q1_matches_mask_trajectory_and_diagnostics": true
+  },
+  "BEVLoc": {
+    "reset": [
+      "graphs",
+      "odometry/IMU wrappers",
+      "counters/metrics",
+      "constructor camera calibration",
+      "map priors/grid cache",
+      "temporary window fields",
+      "model-initialized RNG snapshot"
+    ],
+    "numeric_profile": "original_LM_frozen_inputs_v1",
+    "input_identity": {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/frozen_bevloc_inputs_20261119_01/identity.json",
+      "sha256": "a4727ead0d5b2069be90df56585a3de33d95a2eca76bee434f7d190bb640382b"
+    },
+    "legacy_reuse_comparisons": [
+      {
+        "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/none/legacy_state_comparison.json",
+        "comparison_count": 2,
+        "all_equal": true
+      },
+      {
+        "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/none/legacy_state_comparison.json",
+        "comparison_count": 2,
+        "all_equal": true
+      }
+    ],
+    "note": "Constructor camera calibration, map priors and temporary fields were retained by old lifecycle; no numerical effect in these bounded legacy comparisons. Existing reference-assisted protocol is retained."
+  },
+  "source_files_verified": 304,
+  "short_window_passed_before_main_release": true,
+  "full_run_release_at": "2026-11-19T04:42:46.537880+08:00",
+  "full_run": {
+    "maps": [
+      "06",
+      "03"
+    ],
+    "arms": [
+      "none",
+      "mask",
+      "stereo",
+      "stereo+window"
+    ],
+    "scenes_per_group": 22,
+    "frames_per_group": 136237,
+    "network_scene_evaluations": 132,
+    "reported_scene_evaluations": 176,
+    "status_source": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/state.json",
+    "old_results": "preserved"
+  },
+  "evidence": [
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/plan.json",
+      "sha256": "360cb822738e245b9727c27319e8900469bf11c4f3703b00dbe5a0060c83124d"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/isolation_gate_passed.json",
+      "sha256": "42255378398ec3db9741a6f1e0fa4b2698137c093b2d512787e5cb8425ee9870"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/window_isolation_gate_passed.json",
+      "sha256": "f7c4f348762fe120ef8134c8e6d6d2a5cab65e16f1d369b76d3eacb3ab76d202"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_02/gates/bf/map06/none/comparison.json",
+      "sha256": "48139998db057f8c5b87f97c818ef902d3b10652b2feefb42a07b6a108c1c443"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_02/gates/bf/map06/stereo/comparison.json",
+      "sha256": "0a8a418ad7273946acd8b749f8a3636896b7f30975af87e280343d7f32ec480b"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_02/gates/bf/map03/none/comparison.json",
+      "sha256": "6a516c38bbb0cf626ecb34c96012e2c8c9f641463a39987a79b003328c0ed4c0"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_02/gates/bf/map06/mask/comparison.json",
+      "sha256": "02f870526ce05ef08cb6600fd45b44a900df9b2f752708fe55b4ea7d9f818df4"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_02/gates/bf/map03/mask/comparison.json",
+      "sha256": "d81a878ecb07bef806da59d8b819608a1dc57c587a0ef126b776c41355d42566"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_02/gates/bf/map03/stereo/comparison.json",
+      "sha256": "38197a117adce1fe9ad833cdf676e1f63fdba79d6becf1e9f9f9a31781f43c86"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/mask/comparison.json",
+      "sha256": "376a8cdf8dd2fd11281cdbf321f75c6e9605026e2e6ab53422efa21e68e081cd"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/stereo/comparison.json",
+      "sha256": "1b648637e5d7715df0d22a994929bcac02117a99ac14c8dc78d954ffe991f4ea"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/none/comparison.json",
+      "sha256": "d549bebdd74b06f80360b91afd07ab250dbedcb437099a4bca8f70e0e8bfd318"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/none/comparison.json",
+      "sha256": "a107cda677102c5ba00bb512c8a1d1e79be729c443c21ce1f1475e2469381be0"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/mask/comparison.json",
+      "sha256": "ac819441def9eeb21466b906a195ef9391aa2164abecaa9bd27c4a6718ace839"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/stereo/comparison.json",
+      "sha256": "e6dbeea9a699c592c1fcde9b49ef844b202de2ad0dc32bf9f088fcaa18187342"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map06/none/cross_gpu_1/cross_gpu_comparison.json",
+      "sha256": "b0854327bc5fff8997b8940cec3cb54b595a39e2d4f57106c8ab56b8a79e82d3"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map06/mask/cross_gpu_0/cross_gpu_comparison.json",
+      "sha256": "bd5aaa74e3bc5a91e3d6d5448f2fc7956d81c90c92287285f6e6ff5574ec6624"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map06/none/cross_gpu_2/cross_gpu_comparison.json",
+      "sha256": "4c9007f56f98b1777a7f49bc128630c9b585c44c794a31fd8004b803347a7921"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map06/none/cross_gpu_3/cross_gpu_comparison.json",
+      "sha256": "fcc63c80e05613c9e3151a3cb1e710928c2ba814d04c6fba22f6a39ed40bdfd2"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map06/mask/cross_gpu_2/cross_gpu_comparison.json",
+      "sha256": "a537b4499e8114736b9d9c3b5694fbee5fd0efe33c685258b5de5842afb731eb"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map06/stereo/cross_gpu_0/cross_gpu_comparison.json",
+      "sha256": "f24f5ec24c0fe5b41473125e533b381e31e05528569f89274a0507cd7eef2bbf"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map06/mask/cross_gpu_3/cross_gpu_comparison.json",
+      "sha256": "8b264f7a9ae1533304e4f9dc7420b3c73bc3fc5d15075d41d6cf79f0aded6d02"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map06/stereo/cross_gpu_1/cross_gpu_comparison.json",
+      "sha256": "b40ec2b21419fa9c9c0a2734025e55118feaae4194aece22016bb6a5957605b5"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map03/none/cross_gpu_0/cross_gpu_comparison.json",
+      "sha256": "e5564b2e3d061bafacfeea0a8488e5f30659a9eb3758c2ad478c0bab9a10ee34"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map06/stereo/cross_gpu_3/cross_gpu_comparison.json",
+      "sha256": "13454c5b4a9d79d2b988f49649412abe7ae1e9de018779d9620917166c49c914"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map03/none/cross_gpu_2/cross_gpu_comparison.json",
+      "sha256": "9d4451c5fdb3cd70e8cc664dd68e36b05f9eac0b5ddc4c153f95e5f14ed93e35"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map03/none/cross_gpu_1/cross_gpu_comparison.json",
+      "sha256": "261b377a5e04ece714fab743dc12fedf9bd33aebf2690d71f6b09868ac0139f8"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map03/mask/cross_gpu_3/cross_gpu_comparison.json",
+      "sha256": "0f8c376bc44b56f75bb02ec6e0e6fe533be6f2b411240d7af149e89d912aa060"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map03/mask/cross_gpu_2/cross_gpu_comparison.json",
+      "sha256": "ee2263213aa3e0f5ec998148216400423195cc08cbde13a058f7507b7e21a039"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map03/mask/cross_gpu_1/cross_gpu_comparison.json",
+      "sha256": "847cc44f10f2f4b4d9929bfe1153d7c34b2ecaf0baeb18294420b536eafbdda2"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map03/stereo/cross_gpu_0/cross_gpu_comparison.json",
+      "sha256": "db8eef5e502609bd6b3ec01601b55735993f3812dbb42220bef84fd368f0d199"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map03/stereo/cross_gpu_3/cross_gpu_comparison.json",
+      "sha256": "6cfa2f1d823a53ddcbf003f145927e32086c727882ce1d3d96046ca733f6ba36"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bf/map03/stereo/cross_gpu_2/cross_gpu_comparison.json",
+      "sha256": "f37d79e7e050b2abe765ebaca33849981023bf5bae1f7f9696b6342063f5ca5a"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/stereo/cross_gpu_1/cross_gpu_comparison.json",
+      "sha256": "ce1d1bd5203be5317a40ba90e589b87ac66ffbc54b9ff6e4572e2e97e45f6b60"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/stereo/cross_gpu_0/cross_gpu_comparison.json",
+      "sha256": "bb246084d5ce67774f4e19f07881eb44cc8e807bb83fc56e7edb5a25389822cf"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/stereo/cross_gpu_3/cross_gpu_comparison.json",
+      "sha256": "fe1d15d0d582aa66ddb18e35e78ee5320d82d076841a91c152015b2e6f0bced2"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/mask/cross_gpu_1/cross_gpu_comparison.json",
+      "sha256": "2078655e41bc3de2893fea2afa54b0a800fecefbfe6f20aa98d4fc64d3c75ad0"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/mask/cross_gpu_2/cross_gpu_comparison.json",
+      "sha256": "aff87c21a70b02f0df8610d68919862755ff1f53df90f957a8336f8bfcba45ea"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/mask/cross_gpu_0/cross_gpu_comparison.json",
+      "sha256": "12f7c3f056a74a6cba8e04f78a56c0e14eabbbb4f11777ad50b8f82bbf337d54"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/none/cross_gpu_1/cross_gpu_comparison.json",
+      "sha256": "c17d57563ae0cbeccd9b5b261aeaec3e99f35bdc8c3bd964adb093d54cd8b6b5"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/none/cross_gpu_3/cross_gpu_comparison.json",
+      "sha256": "a61d038aca2a95b0c4f8fbe9b09a7a463f576d6e73966663ed3d2690d6053695"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/none/cross_gpu_2/cross_gpu_comparison.json",
+      "sha256": "c704ac036450a9d2c18fddc149c59fe3413f8f60e8e779f957addf3eff102863"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/none/cross_gpu_0/cross_gpu_comparison.json",
+      "sha256": "eb8bc07f0088c8c612553ac18459e724a89d648e348a4818f8e0c63ad60ec84f"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/none/cross_gpu_3/cross_gpu_comparison.json",
+      "sha256": "186ffe5ca84205ea63b0c88c850895411daef7a09d7f2fe85a6702f967721822"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/none/cross_gpu_2/cross_gpu_comparison.json",
+      "sha256": "c4ee3d3054c066ece78d0ced12e363ddb0ab5e24f4e71eec43eb37331d9d6765"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/mask/cross_gpu_1/cross_gpu_comparison.json",
+      "sha256": "03581ef5f06e71ffd86a7f2db4e13f6992fa55f627e13c339bd042fd25f5305a"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/mask/cross_gpu_0/cross_gpu_comparison.json",
+      "sha256": "7754b04224e53a87505266a7e0f55378054eec2bcbe2d8df8bb02628873c9bbd"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/mask/cross_gpu_3/cross_gpu_comparison.json",
+      "sha256": "d8446cc602a739076883f8bd91bfdaad4c44b54a74fb899384a1f53ef539773e"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/stereo/cross_gpu_1/cross_gpu_comparison.json",
+      "sha256": "660401ec70601e82f62685caed9a6c0a79ba725b4535a95772b8e0ac6355baad"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/stereo/cross_gpu_2/cross_gpu_comparison.json",
+      "sha256": "444d285da04703609ed11bfc0ef5aba7fabac566c6326a48c937a6c741cb78f6"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/stereo/cross_gpu_0/cross_gpu_comparison.json",
+      "sha256": "61b4dd0cad83be8c7d631ee8e85a92b040f9edd388bc77b148d7606e3f9ec6de"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map03/none/legacy_state_comparison.json",
+      "sha256": "b3347e34b53dc542855cf68d47591429f7cbebd8e9217c9f382c1e77021167af"
+    },
+    {
+      "path": "/home/panzhaorui/workspace/reproduce/test/outputs/isolated_bf_v1/run_20261119_04/gates/bevloc/map06/none/legacy_state_comparison.json",
+      "sha256": "9a6ad7292446ec1e7cfe22fac3eb7b562249b219d515c16c2e2457d71ac6b6d4"
+    }
+  ]
+}
