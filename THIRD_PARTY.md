@@ -10,4 +10,4 @@
 | [robot-eye](https://github.com/klammecr/robot-eye) | BEVLoc 相机与机器人几何 | 当前本地版本未找到独立 LICENSE 文件；不将该上游源码打入发布包 |
 | [TartanDrive2](https://github.com/castacks/tartan_drive_2.0) | 数据划分和标定参考 | 按 external.lock.json 从上游恢复 |
 
-固定提交见 external.lock.json。发布包不复制 external 的完整源码或嵌套 .git；bootstrap_external.py 只在显式 --fetch 时下载。DINOv2、ResNet、地图及数据文件是独立资源，来源与已有权重校验和见 reproduction/weights.json；不因本项目代码许可证而自动获得重新分发授权。没有将这些二进制加入 Git。
+固定提交见 external.lock.json。发布包不复制 external 的完整源码或嵌套 .git；bootstrap_external.py 只在显式 --fetch 时下载。DINOv2、ResNet、地图及数据文件是独立资源，来源与已有权重校验和见 reproduction/release_assets.json；不因本项目代码许可证而自动获得重新分发授权。没有将这些二进制加入 Git。

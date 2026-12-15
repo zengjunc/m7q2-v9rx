@@ -1,4 +1,4 @@
-# TartanDrive2 跨视角定位
+# TartanDrive2 跨视角定位 - 无人系统课程作业
 
 在 TartanDrive2 上运行 **BEV-Patch-BF、BEVLoc 和 Loc²**，支持无效深度屏蔽、双目软聚合、短窗口修正，以及 BF 推理加速。
 
@@ -88,18 +88,7 @@ python scripts/evaluate_release.py --model bf --protocol legacy-continuous --acc
   --dataset-root "$DATASET_ROOT" --full22 --gpu 0 --output outputs/bf_fast
 ```
 
-该入口使用 0.3 米地图和连续场景协议，支持输出后的短窗口处理。聚合实现与性能测试见 [加速方案](experiments/segmented_pool_v1/README.md)。
-
-## 测评结果
-
-BF 独立场景协议，完整 22 场景的平均位置 RMSE，单位为米：
-
-| 地图 | 原版 | 仅屏蔽 | 屏蔽＋双目 | 再加短窗口 |
-|---|---:|---:|---:|---:|
-| 0.3 m/px | 3.001 | 3.173 | 3.163 | 3.162 |
-| 0.6 m/px | 4.452 | 4.687 | 23.441 | 23.440 |
-
-[逐场景结果](reproduction/independent_bf_v1/scene_metrics.csv) · [三模型历史结果](reproduction/release_v2/overall_metrics.csv) · [协议与验证记录](docs/evaluation_protocols.md)
+该入口使用 0.3 米地图和连续场景协议，支持输出后的短窗口处理。聚合实现见 [加速方案](experiments/segmented_pool_v1/README.md)。
 
 ## 更多文档
 
@@ -108,3 +97,16 @@ BF 独立场景协议，完整 22 场景的平均位置 RMSE，单位为米：
 - [测评协议与完整批处理命令](docs/evaluation_protocols.md)
 - [训练来源](docs/training.md)
 - [第三方代码与许可证](THIRD_PARTY.md)
+
+## 目录
+
+```text
+src/geofusion/   模型适配、深度插件、短窗口修正与评价
+scripts/        数据处理、训练与推理入口
+configs/        数据路径和场景划分
+preprocessing/  预处理代码
+experiments/    被正式入口调用的模型适配和加速实现
+reproduction/   运行所需清单、训练设置和精简结果表
+requirements/   依赖清单
+docs/           使用说明
+```

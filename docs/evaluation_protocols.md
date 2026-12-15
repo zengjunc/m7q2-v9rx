@@ -75,12 +75,3 @@ BF加速实现见 `experiments/segmented_pool_v1/pooling.py`：稳定排序后�
 插件在这些条件下存在退化，尤其0.6图双目组包含较大失败；保留所有场景，不宣称模块普遍提升精度。场景平均与按帧合并RMSE是不同统计，详见对应CSV。
 
 历史0.3图各自协议的原版场景平均RMSE：BF连续协议2.822738米、加速BF连续协议2.822737米、BEVLoc参考辅助26.364818米、Loc²粗位置参考辅助15.860948米。仅用于追溯各自实验，不构成同条件排名。
-
-| 数据 | 位置 | 用途 |
-|---|---|---|
-| 新BF两图四配置、每组完整22条 | `reproduction/independent_bf_v1/summary.csv`、`scene_metrics.csv` | 独立场景协议的主结果；所有失锁和退化保留 |
-| 新协议隔离验收 | `reproduction/independent_bf_v1/isolation_acceptance.json` | 120项精确比较汇总；引用的原本机路径仅作来源索引 |
-| 历史三模型和模块结果 | `reproduction/release_v2/*.csv` | 按历史协议分别解释，不混入新BF表 |
-| 历史BF加速验收 | `bf_acceleration_status.json`、`bf_acceleration_repeat_verification.json`（同上目录） | 速度条件、22条重复结果及精度约束 |
-| 本次发布验证 | `reproduction/local_validation.json` | 实际执行的命令、比较和限制；没有执行的检查明确标记 |
-

@@ -18,7 +18,7 @@ python external/bev-patch-pf/preprocessing/preprocess_tartandrive.py \
   --src /absolute/path/to/extracted --dst /absolute/path/to/TartanDrive2
 ```
 
-3. 按作者时间戳核验帧匹配。发布包保留 `scripts/author_bag_clock*.py`、`author_sync_all58.py` 作为本项目处理记录的实现来源；这些历史批量脚本含原机器约束，不是允许覆盖其他数据目录的通用命令。新用户以作者处理器及新输出路径为准。
+3. 按作者时间戳核对相机配对与位姿对应关系。预处理应写入独立输出目录，避免覆盖原始输入。
 4. 为复现本项目输入，取得作者公开的各场景VO并保存为 `pycuvslam.csv`。自行运行作者 `run_pycuvslam_tartandrive.py` 得到的是另一输入版本，应另命名、另记哈希，不能声称与作者已发布VO逐字节一致。
 5. 在FoundationStereo自己的环境中，按作者说明准备23-51-11权重和固定BF预处理脚本，再生成深度：
 

@@ -35,3 +35,8 @@ build/
 *.onnx.data
 *.npy
 *.npz
+
+# Local legacy inputs and cached runs
+/output/
+/config/
+/third_party/

@@ -62,5 +62,3 @@ Loc²使用 `IndependentLoc2DepthAdapter`，可从 `depth_mode="none"` 开始单
 | Loc² | 检查原几何筛选后的有效对应 | 保持对应选择，只对刚体求解权重乘q |
 
 BEVLoc与Loc²本身已有深度有效性处理，所以关闭新增屏蔽插件后，这些内置规则仍然生效。仅双目不会主动安装新增屏蔽组件。左右质量由 `StereoQualityProvider` 计算，质量为1时不改变相对贡献。
-
-插件拆分的测试和真实短段回归结果记录在 `reproduction/plugin_split_validation.json`。
