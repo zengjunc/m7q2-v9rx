@@ -193,6 +193,12 @@ def main():
         from geofusion.plugins.stereo_quality import StereoQualityProvider
         quality_provider=StereoQualityProvider(args.stereo_cache_root,args.stereo_conflict_weight)
         state['depth_plugin']['stereo_rule']=quality_provider.rule
+    temporal = None
+    if os.environ.get('BF_TEMPORAL_CHECKPOINT'):
+        from geofusion.plugins.temporal_adapter import CausalLoader, attach_temporal
+        temporal, metadata = attach_temporal(adapter.model, Path(os.environ['BF_TEMPORAL_CHECKPOINT']),
+            Path(plan['checkpoint']), os.environ['BF_TEMPORAL_SHA256'])
+        save(output / 'temporal.json', metadata)
     pf = ParticleFilter(adapter.model, **parameters)
     try:
         for job in state['jobs']:
@@ -218,6 +224,8 @@ def main():
                     assert np.array_equal(sensor['action'], official['action'])
                 print('SENSOR_PREPROCESSING_EXACT_MATCH_GT_STRIPPED', flush=True)
             loader = DataLoader(sensor_dataset, batch_size=1, shuffle=False, num_workers=0, pin_memory=True)
+            if temporal is not None:
+                loader = CausalLoader(loader, temporal)
             pf.reset()
             limit = min(len(sequence), args.max_frames or (3 if args.check_only else len(sequence)))
             predictions = []

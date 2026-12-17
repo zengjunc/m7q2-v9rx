@@ -62,6 +62,8 @@ BF加速实现见 `experiments/segmented_pool_v1/pooling.py`：稳定排序后�
   --output outputs/bf06_window_example
 ```
 
+BF 时间增强只使用当前帧和历史帧，在地面 BEV 解码前进行融合。每条场景开始时重置历史特征和累计 VO 位姿。两张地图的时间增强结果、所用权重及运行环境见 [BF 时间增强](temporal_bev.md)。
+
 ## 结果与验证记录
 
 

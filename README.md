@@ -1,6 +1,6 @@
 # TartanDrive2 跨视角定位 - 无人系统课程作业
 
-在 TartanDrive2 上运行 **BEV-Patch-BF、BEVLoc 和 Loc²**，支持无效深度屏蔽、双目软聚合、短窗口修正，以及 BF 推理加速。
+在 TartanDrive2 上运行 **BEV-Patch-BF、BEVLoc 和 Loc²**，支持无效深度屏蔽、双目软聚合、短窗口修正，以及 BF 时间增强和推理加速。
 
 ## 安装
 
@@ -25,7 +25,7 @@ TartanDrive2/
     └── pycuvslam.csv
 ```
 
-BF 使用公开的官方权重；BEVLoc、Loc² 的项目训练权重目前需另行获取。下载方式、文件位置和校验值见指南中的[权重准备](docs/data_and_weights.md#5-权重准备)。
+BF 使用公开的官方基础权重，启用时间增强时还需单独获取时间模块权重。BEVLoc、Loc² 的项目训练权重目前需另行获取。下载方式、文件位置和校验值见指南中的[权重准备](docs/data_and_weights.md#5-权重准备)。
 
 ```bash
 export DATASET_ROOT=/absolute/path/to/TartanDrive2
@@ -79,6 +79,10 @@ python scripts/refine_bf_batch.py --bf-output outputs/bf_stereo \
 
 短窗口使用独立 VO 和未来 5 帧修正位置。其他模型的轨迹处理方式见 [短窗口模块](docs/window_refine.md)。
 
+## BF 时间增强
+
+BF 可在匹配前融合 5 帧前和 10 帧前的地面鸟瞰图（BEV）特征。时间增强默认关闭，可单独启用，也可与屏蔽和双目软聚合一起使用。权重选择、运行命令和两张地图的结果见 [BF 时间增强](docs/temporal_bev.md)。
+
 ## BF 加速版
 
 加速版通过固定顺序的 FP32 分组求和优化 BEV 聚合，复用原 BF 权重。独占 GPU 短段测试的在线耗时为 **140.9 → 101.7 ms/帧，约 1.386 倍加速**，不含离线深度与 VO 生成。
@@ -101,7 +105,7 @@ python scripts/evaluate_release.py --model bf --protocol legacy-continuous --acc
 ## 目录
 
 ```text
-src/geofusion/   模型适配、深度插件、短窗口修正与评价
+src/geofusion/   模型适配、深度插件、时间增强、短窗口修正与评价
 scripts/        数据处理、训练与推理入口
 configs/        数据路径和场景划分
 preprocessing/  预处理代码

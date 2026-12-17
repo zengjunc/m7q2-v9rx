@@ -83,7 +83,7 @@ curl -fL --retry 3 \
 
 ## 5. 权重准备
 
-完整路径、大小、SHA与来源见 `reproduction/release_assets.json`。
+基础模型的路径、大小、SHA 与来源见 `reproduction/release_assets.json`。
 
 | 模型 | 默认路径 | 可获得性 |
 |---|---|---|
@@ -101,7 +101,7 @@ curl -fL 'https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pret
 curl -fL 'https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth' -o checkpoints/dinov2_vitl14_pretrain.pth
 ```
 
-已有文件请跳过下载，核验哈希后复用。BEVLoc、Loc²冻结模型需发布者另行分享或自行训练；自行训练属于新实验。Loc²官方KITTI权重不是这里的TartanDrive2冻结匹配器。三个插件不新增学习权重。
+已有文件请跳过下载，核验哈希后复用。BEVLoc、Loc²冻结模型需发布者另行分享或自行训练；自行训练属于新实验。Loc²官方KITTI权重不是这里的TartanDrive2冻结匹配器。屏蔽、双目软聚合和短窗口修正使用固定规则。BF 时间增强需另行获取训练好的适配器权重，文件名和 SHA256 见 [BF 时间增强](temporal_bev.md)。
 
 ## 6. 运行前验收
 
